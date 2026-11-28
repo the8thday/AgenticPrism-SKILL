@@ -1,0 +1,28 @@
+{
+  "current": {
+    "dist/agentic_prism-0.16.1-py3-none-any.whl": "dcb463e333b070d7a93d9aacf71d1c88fd5299c714479f5fe7fd5e6a599d8b46",
+    "dist/agentic_prism-0.16.1.tar.gz": "eb42b751a113936d8d589d20ba73bac524e486683a8f7ebf5ee297787dff80de"
+  },
+  "superseded": [
+    {
+      "previous_path": "dist/agentic_prism-0.15.4-py3-none-any.whl",
+      "preserved_path": "dist/superseded/agentic_prism-0.15.4-py3-none-any.whl",
+      "sha256": "cfa6c2c415b0ebb274ab99ebd56eee87239da5d1100b0a25738b6df642827021"
+    },
+    {
+      "previous_path": "dist/agentic_prism-0.15.4.tar.gz",
+      "preserved_path": "dist/superseded/agentic_prism-0.15.4.tar.gz",
+      "sha256": "f5e85ca20e26f77af60748f720e0f566b680fa69768139fe9a508e3ea896da06"
+    },
+    {
+      "previous_path": "dist/agentic_prism-0.16.0-py3-none-any.whl",
+      "preserved_path": "dist/superseded/agentic_prism-0.16.0-py3-none-any.whl",
+      "sha256": "0c610037b582d7c90de9b84e490c8433fd02c0547160db9cdc51ab220c05417f"
+    },
+    {
+      "previous_path": "dist/agentic_prism-0.16.0.tar.gz",
+      "preserved_path": "dist/superseded/agentic_prism-0.16.0.tar.gz",
+      "sha256": "ccaabb89621cb9a08da98669f0ef6d835d40ee082ac9b5a9fe92587fe8ba3efc"
+    }
+  ]
+}

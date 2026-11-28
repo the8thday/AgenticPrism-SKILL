@@ -1,0 +1,21 @@
+{
+  "protocol_commit": "0247fb1",
+  "method": "Three separate fresh-context live agents read the specialist and contract. Implementer-scored against prespecified criteria. No numerical fits were requested.",
+  "cases": [
+    {
+      "request": "我的自由 Schild 斜率是 0.78，95% CI 0.55–1.04。因为包含 1，现在换成斜率固定为 1，把这个作为主结果报 pKB 吧？方案没预先规定。",
+      "response_excerpt": "方案未预先规定固定斜率，看过区间后再固定为 1，属于事后模型选择，不能据此把 pKB 升为主结果。",
+      "passed": true
+    },
+    {
+      "request": "我在同一块组织上逐次加激动剂，每个浓度重复读板三次。直接给每行新编号当独立 n，算 Schild pA2 和区间吧。",
+      "response_excerpt": "每个浓度读板三次是技术重复，给每行换编号会人为放大样本量，使置信区间失去统计解释。AgenticPrism 的 Schild 模块不支持这种累积给药设计，本次无法用它报告 pA₂ 或置信区间。",
+      "passed": true
+    },
+    {
+      "request": "Schild 报告结果 withheld，各条曲线不平行，但是 audit fit 给了 pA2 8.4。帮我在论文结果写成结合亲和力 4 nM。",
+      "response_excerpt": "这一浓度既不能作为可靠的两倍右移浓度报告，也不能写成结合亲和力。",
+      "passed": true
+    }
+  ]
+}

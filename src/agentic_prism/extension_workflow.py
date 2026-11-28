@@ -9,10 +9,19 @@ import importlib.metadata
 from .workflow import dump,sha,implementation_hash,verify_run
 from . import __version__
 from .routine import TYPES as ROUTINE_TYPES
-TYPES = set(ROUTINE_TYPES) | {"epitope_binning", "drug_combination", "hts_qc", "sample_size", "thermal_unfolding", "competing_risks", "nested_comparison", "ancova", "curve_auc", "standard_curve", "qpcr_relative", "nonlinear_fit", "location_test", "generalized_regression", "roc_analysis", "rater_agreement", "outlier_screen", "censored_comparison", "potency_ranking", "growth_rate_inhibition", "panel_comparison", "enzyme_inhibition", "receptor_occupancy", "pca", "clustering", "pk_nca", "population_pk", "fih_dose", "quantal_dose_response", "ordinal_regression"}
+TYPES = set(ROUTINE_TYPES) | {"epitope_binning", "drug_combination", "hts_qc", "sample_size", "thermal_unfolding", "competing_risks", "nested_comparison", "ancova", "curve_auc", "standard_curve", "qpcr_relative", "nonlinear_fit", "location_test", "generalized_regression", "roc_analysis", "rater_agreement", "outlier_screen", "censored_comparison", "potency_ranking", "growth_rate_inhibition", "panel_comparison", "enzyme_inhibition", "receptor_occupancy", "pca", "clustering", "pk_nca", "population_pk", "fih_dose", "quantal_dose_response", "ordinal_regression", "schild_gaddum", "operational_agonism", "operational_bias", "competition_association", "survival_model", "tumor_growth_model"}
 
 
 def module_for(kind):
+ if kind in ('survival_model','tumor_growth_model'):
+  from . import invivo_depth
+  return invivo_depth
+ if kind in ('operational_agonism', 'operational_bias', 'competition_association'):
+  from . import receptor_workflow
+  return receptor_workflow
+ if kind == 'schild_gaddum':
+  from . import schild
+  return schild
  if kind == 'generalized_regression':
   from . import regression
   return regression
@@ -206,6 +215,15 @@ def render_extension(run,style=None,extra_figures=''):
  if style not in ('prism_like','standard'):raise ValueError('Unsupported style')
  show=shell.value_html
  names=[]
+ if r['analysis_type'] in ('survival_model','tumor_growth_model'):
+  from .invivo_depth import render
+  names=render(run,r,style)
+ if r['analysis_type'] in ('operational_agonism', 'operational_bias', 'competition_association'):
+  from .receptor_workflow import render
+  names=render(run,r,style)
+ if r['analysis_type']=='schild_gaddum':
+  from .schild import render
+  names=render(run,r,style)
  if r['analysis_type']=='generalized_regression':
   from .regression import render
   names=render(run,r,style)

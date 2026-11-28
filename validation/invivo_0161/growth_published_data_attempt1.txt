@@ -1,0 +1,7 @@
+Serialization stopped at first_common_day (NumPy int64). Partial output follows.
+{
+  "source": "https://www-sop.inria.fr/members/Sebastien.Benzekry/DONNEES/data_table.xlsx",
+  "sha256": "554a2f23ba30aa451667e081a99d1ed93436f4e014336c26ca318b2d656f971e",
+  "rows_used": 92,
+  "animals": 10,
+  "first_common_day":

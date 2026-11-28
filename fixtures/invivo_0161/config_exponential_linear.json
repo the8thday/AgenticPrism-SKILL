@@ -1,0 +1,27 @@
+{
+  "analysis_type": "tumor_growth_model",
+  "input": "exponential_linear.csv",
+  "source": "Synthetic seed 161011, purpose-built fixture.",
+  "study": {
+    "volume_unit": "mm3",
+    "time_unit": "day",
+    "time_origin": "Synthetic day zero",
+    "removal_rule": "Complete scheduled follow-up",
+    "dropout_rationale": "No losses in the fixture.",
+    "rationale": "Independent animals nested within arms."
+  },
+  "analysis": {
+    "arms": [
+      "control",
+      "test"
+    ],
+    "control_arm": "control",
+    "baseline_day": 0.0,
+    "analysis_day": 12.0,
+    "log_offset": 0.0
+  },
+  "model": {
+    "method": "exponential_linear",
+    "rationale": "Declared synthetic model for the fixed validation design."
+  }
+}

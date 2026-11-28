@@ -17,6 +17,14 @@ JSON 配置，调用同一个版本化的 Python 计算包（PK 估计交给锁�
 每个方法都与公认实现比对、用模拟做校准，并用真实 Agent 在误用场景下测试行为
 （[详见](#不只测数值还用真实-agent-测行为)）。
 
+## 本地开发版 0.16.1 — 生存分析与肿瘤生长
+
+支持 RMST 差值和比值、Weibull 与对数正态生存时间比、分层 Cox，以及带动物随机效应的 Gompertz 和指数–线性生长模型。单配体也可独立拟合 Black–Leff 曲线。[算例和验收记录](validation/RELEASE_0.16.1.md)
+
+## 0.16.0 — 受体药理
+
+支持 Schild/Gaddum 功能性 pA₂、Black–Leff 转导参数与配对通路偏倚，以及 Motulsky–Mahan 竞争结合速率。[使用说明](skills/receptor-pharmacology/SKILL.md) · [验证记录与限制](validation/RELEASE_0.16.0.md)
+
 ## 读取 GraphPad 项目文件（实验性）
 
 新增 [import-prism](skills/import-prism/SKILL.md)，可以本地读取 `.prism` 和 `.pzfx`，
@@ -240,6 +248,7 @@ Bliss、Loewe、HSA、ZIP 组合参考模型与独立矩阵不确定性；HTS �
 | 各阶段通用 | 多变量结构 | [exploratory-multivariate](skills/exploratory-multivariate/SKILL.md) | PCA 与平行分析、k-means 或层次聚类、间隙统计量、bootstrap 稳定性；不给 p 值，聚类不等于亚型 |
 | 药理与筛选 | 校正生长速率的药物反应 | [growth-rate-inhibition](skills/growth-rate-inhibition/SKILL.md) | GR 值及 GR50/GEC50/GRinf/GRmax/GR_AOC（Hafner 2016） |
 | | 相对基准物的候选分子排序 | [potency-ranking](skills/potency-ranking/SKILL.md) | 同一实验内的配对 log EC50 差值、Holm p 值和 Bonferroni 同时区间 |
+| 受体药理（开发分支） | 功能性 pA₂ 与 Schild 斜率 | [receptor-pharmacology](skills/receptor-pharmacology/SKILL.md) | 独立制备样本的全局拟合，支持自由斜率或预先固定为 1。[开发验证记录](validation/SCHILD_0.16.0_DEVELOPMENT.md) |
 | 体外功能 | 酶抑制 Ki 与机制 | [enzyme-inhibition](skills/enzyme-inhibition/SKILL.md) | 声明机制的全局拟合、profile 区间、描述性模型比较、可选 Morrison 紧密结合 |
 | | 各剂量的应答或死亡计数 | [quantal-dose-response](skills/quantal-dose-response/SKILL.md) | Probit/logit/cloglog 估计 ED50/LD50 与 Fieller 置信限、自然反应、Finney 异质性、平行线相对效价 |
 | 体内药效 | 病理等有序评分 | [ordinal-scores](skills/ordinal-scores/SKILL.md) | 比例优势模型、轮廓似然区间和组间似然比检验 |

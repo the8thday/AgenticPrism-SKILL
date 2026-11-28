@@ -18,6 +18,10 @@ For a new analysis, first follow the shared [optional discussion and data-assess
 
 For one outcome with multiple predictors, Gaussian linear regression, binary/grouped-binomial Logistic regression or Poisson count/rate models, read [multivariable-regression](../multivariable-regression/SKILL.md). Establish independent units, predictor coding and the estimand; this does not cover repeated/clustered GLMM/GEE or ROC.
 
+For a prespecified RMST horizon, AFT time ratio or stratified Cox effect, use [time-to-event](../time-to-event/SKILL.md). For Gompertz or exponential-linear tumor growth with animal random effects, use [tumor-growth](../tumor-growth/SKILL.md).
+
+For Schild pA2, Black–Leff transduction and paired pathway bias, or Motulsky–Mahan competition association, consult [receptor-pharmacology](../receptor-pharmacology/SKILL.md).
+
 For single-dose concentration-time PK and NCA, read [pk-nca](../pk-nca/SKILL.md):
 since 0.15.0 it is the runtime analysis type `pk_nca`, computed by R PKNCA through
 the collection's optional R bridge (`install.py --with-r-pk`; doctor reports

@@ -1,0 +1,29 @@
+{
+  "commit": "cd3ba991275fcd87258638ac294640500d420bf5",
+  "version": "0.16.0",
+  "source_files_exact": 145,
+  "artifacts": {
+    "dist/.gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "dist/agentic_prism-0.16.0-py3-none-any.whl": "0c610037b582d7c90de9b84e490c8433fd02c0547160db9cdc51ab220c05417f",
+    "dist/agentic_prism-0.16.0.tar.gz": "ccaabb89621cb9a08da98669f0ef6d835d40ee082ac9b5a9fe92587fe8ba3efc"
+  },
+  "isolated_wheel_checks": [
+    {
+      "fixture": "schild_0160/config_free.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "schild_0160/config_fixed_one.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "receptor_0160/config_operational_bias.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "receptor_0160/config_competition_association.json",
+      "scientific_artifacts": 5
+    }
+  ],
+  "passed": true
+}

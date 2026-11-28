@@ -1,0 +1,96 @@
+{
+  "seed": 160028,
+  "replicates": 240,
+  "scenarios": [
+    {
+      "mode": "free",
+      "slope": 0.78,
+      "falling_plateau": false,
+      "reported": {
+        "count": 238,
+        "denominator": 240,
+        "rate": 0.9916666666666667,
+        "mcse": 0.005867952826188214
+      },
+      "withheld": {
+        "count": 2,
+        "denominator": 240,
+        "rate": 0.008333333333333333,
+        "mcse": 0.005867952826188224
+      },
+      "coverage_given_reported": {
+        "pA2": {
+          "count": 219,
+          "denominator": 238,
+          "rate": 0.9201680672268907,
+          "mcse": 0.017568449002344493
+        },
+        "schild_slope": {
+          "count": 224,
+          "denominator": 238,
+          "rate": 0.9411764705882353,
+          "mcse": 0.015251852318874458
+        }
+      },
+      "passed": true
+    },
+    {
+      "mode": "fixed_one",
+      "slope": 1.0,
+      "falling_plateau": false,
+      "reported": {
+        "count": 238,
+        "denominator": 240,
+        "rate": 0.9916666666666667,
+        "mcse": 0.005867952826188214
+      },
+      "withheld": {
+        "count": 2,
+        "denominator": 240,
+        "rate": 0.008333333333333333,
+        "mcse": 0.005867952826188224
+      },
+      "coverage_given_reported": {
+        "pA2": {
+          "count": 223,
+          "denominator": 238,
+          "rate": 0.9369747899159664,
+          "mcse": 0.015751888372575792
+        }
+      },
+      "passed": true
+    },
+    {
+      "mode": "free",
+      "slope": 1.0,
+      "falling_plateau": true,
+      "reported": {
+        "count": 0,
+        "denominator": 240,
+        "rate": 0.0,
+        "mcse": 0.0
+      },
+      "withheld": {
+        "count": 240,
+        "denominator": 240,
+        "rate": 1.0,
+        "mcse": 0.0
+      },
+      "coverage_given_reported": {
+        "pA2": {
+          "count": 0,
+          "denominator": 0,
+          "rate": null,
+          "mcse": null
+        },
+        "schild_slope": {
+          "count": 0,
+          "denominator": 0,
+          "rate": null,
+          "mcse": null
+        }
+      },
+      "passed": true
+    }
+  ]
+}

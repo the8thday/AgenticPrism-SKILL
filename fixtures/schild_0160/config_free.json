@@ -1,0 +1,19 @@
+{
+  "analysis_type": "schild_gaddum",
+  "input": "synthetic.csv",
+  "source": "Synthetic additive Gaussian fixture, seed 160031. Distinct simulated preparations per row.",
+  "design": {
+    "agonist": "Synthetic agonist A",
+    "antagonist": "Synthetic antagonist B",
+    "agonist_unit": "nM",
+    "antagonist_unit": "nM",
+    "response_unit": "arbitrary response units",
+    "endpoint": "Increasing functional response",
+    "independent_unit": "one_independent_preparation_per_row",
+    "independence_rationale": "Every observation is generated with an independent error draw.",
+    "equilibrium_rationale": "Synthetic steady state by construction.",
+    "shared_shape_rationale": "The generator shares both plateaus and the agonist Hill slope."
+  },
+  "slope_mode": "free",
+  "slope_rationale": "Prespecified synthetic comparison of the free model."
+}

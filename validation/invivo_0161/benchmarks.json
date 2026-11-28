@@ -1,0 +1,593 @@
+{
+  "checks": [
+    {
+      "key": "control mean",
+      "actual": 6.0564151759279365,
+      "reference": 6.05641517592794,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "control se",
+      "actual": 0.42420775155977447,
+      "reference": 0.424207751559774,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "test mean",
+      "actual": 7.082887837112669,
+      "reference": 7.08288783711267,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "test se",
+      "actual": 0.3916312493529459,
+      "reference": 0.391631249352946,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "weibull arm",
+      "actual": 0.36900197949076907,
+      "reference": 0.369001977759413,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "weibull se",
+      "actual": 0.12166385494471992,
+      "reference": 0.121663855399343,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "weibull scale",
+      "actual": 0.6557429785079348,
+      "reference": 0.6557429780753,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "lognormal arm",
+      "actual": 0.35560785779927373,
+      "reference": 0.35560785823788,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "lognormal se",
+      "actual": 0.11461920651429894,
+      "reference": 0.114619190729345,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "lognormal scale",
+      "actual": 0.6777441239371261,
+      "reference": 0.677744123893367,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "stratified_cox arm",
+      "actual": -0.3049066676863383,
+      "reference": -0.304906667686338,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "stratified_cox se",
+      "actual": 0.18372124450021268,
+      "reference": 0.183721244500213,
+      "tolerance": 2e-05,
+      "passed": true
+    },
+    {
+      "key": "gompertz control b",
+      "actual": 3.952957489925522,
+      "reference": 3.95298208894799,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "gompertz control lr",
+      "actual": 0.9563806356960473,
+      "reference": 0.956384505572312,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "gompertz control ls",
+      "actual": -2.0526265139496833,
+      "reference": -2.05269010133474,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 0",
+      "actual": 3.952957489925522,
+      "reference": 3.95298208894799,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 2",
+      "actual": 4.542298800742993,
+      "reference": 4.54229281236043,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 4",
+      "actual": 4.998170333971824,
+      "reference": 4.99814812871222,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 6",
+      "actual": 5.35079936403276,
+      "reference": 5.35077037227651,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 8",
+      "actual": 5.623567509832507,
+      "reference": 5.62353772234588,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 10",
+      "actual": 5.834561089544805,
+      "reference": 5.83453413173802,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 12",
+      "actual": 5.997770362201198,
+      "reference": 5.99774825822733,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 14",
+      "actual": 6.124017173679302,
+      "reference": 6.12400088575978,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 16",
+      "actual": 6.2216725161054836,
+      "reference": 6.22166232170104,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 18",
+      "actual": 6.297211579569503,
+      "reference": 6.2972073321814,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control pred 20",
+      "actual": 6.35564309972248,
+      "reference": 6.35564440668753,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control rand_sd",
+      "actual": 0.15699304439165604,
+      "reference": 0.15699304,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz control resid_sd",
+      "actual": 0.06921387133542814,
+      "reference": 0.0692138714999192,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test b",
+      "actual": 4.050103562322409,
+      "reference": 4.05010383337242,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "gompertz test lr",
+      "actual": 0.681109788013029,
+      "reference": 0.681109966714187,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "gompertz test ls",
+      "actual": -1.995400244989636,
+      "reference": -1.99540112129203,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 0",
+      "actual": 4.050103562322409,
+      "reference": 4.05010383337242,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 2",
+      "actual": 4.520573328839154,
+      "reference": 4.5205733252042,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 4",
+      "actual": 4.879031955368088,
+      "reference": 4.8790318278606,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 6",
+      "actual": 5.1521474583776445,
+      "reference": 5.15214730156833,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 8",
+      "actual": 5.3602386367277415,
+      "reference": 5.36023850717741,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 10",
+      "actual": 5.518786716313016,
+      "reference": 5.51878664531102,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 12",
+      "actual": 5.639587096893721,
+      "reference": 5.63958709928531,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 14",
+      "actual": 5.73162688688433,
+      "reference": 5.7316269671272,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 16",
+      "actual": 5.801753511492567,
+      "reference": 5.80175366776159,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 18",
+      "actual": 5.855184136219617,
+      "reference": 5.85518436314581,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test pred 20",
+      "actual": 5.895893804974834,
+      "reference": 5.89589409543631,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test rand_sd",
+      "actual": 0.15459054245576356,
+      "reference": 0.1545905,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "gompertz test resid_sd",
+      "actual": 0.07204819851319583,
+      "reference": 0.0720481987060062,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control b",
+      "actual": 3.9938353491296446,
+      "reference": 3.99383675752979,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control lr",
+      "actual": -1.3905487916154196,
+      "reference": -1.39055116130729,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control ls",
+      "actual": 1.967106901898501,
+      "reference": 1.96711117742812,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 0",
+      "actual": 3.9938353491296446,
+      "reference": 3.99383675752979,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 2",
+      "actual": 4.491712652516247,
+      "reference": 4.49171288110199,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 4",
+      "actual": 4.98958995590285,
+      "reference": 4.9895890046742,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 6",
+      "actual": 5.487467259289453,
+      "reference": 5.4874651282464,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 8",
+      "actual": 5.965685041989003,
+      "reference": 5.96568314777845,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 10",
+      "actual": 6.309929077084878,
+      "reference": 6.30992844254344,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 12",
+      "actual": 6.5655352139812955,
+      "reference": 6.56553527086383,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 14",
+      "actual": 6.768927437883254,
+      "reference": 6.76892793168762,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 16",
+      "actual": 6.93786132813868,
+      "reference": 6.93786212303863,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 18",
+      "actual": 7.082338453502857,
+      "reference": 7.0823394684884,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control pred 20",
+      "actual": 7.208552770607202,
+      "reference": 7.20855395348541,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control rand_sd",
+      "actual": 0.21470929602036656,
+      "reference": 0.21470931,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear control resid_sd",
+      "actual": 0.0654322547354645,
+      "reference": 0.0654322543053729,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test b",
+      "actual": 3.961929188775099,
+      "reference": 3.96192395077505,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test lr",
+      "actual": -1.6237652285399646,
+      "reference": -1.62375552243485,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test ls",
+      "actual": 1.9700162200270783,
+      "reference": 1.96999721430923,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 0",
+      "actual": 3.961929188775099,
+      "reference": 3.96192395077505,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 2",
+      "actual": 4.356239121363939,
+      "reference": 4.35623771059611,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 4",
+      "actual": 4.750549053952779,
+      "reference": 4.75055147041718,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 6",
+      "actual": 5.144858986541619,
+      "reference": 5.14486523023825,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 8",
+      "actual": 5.527104107526965,
+      "reference": 5.52711017973239,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 10",
+      "actual": 5.818956196038801,
+      "reference": 5.81895853436665,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 12",
+      "actual": 6.044593435695685,
+      "reference": 6.0445935485696,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 14",
+      "actual": 6.228574003359624,
+      "reference": 6.22857263874316,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 16",
+      "actual": 6.383908008118946,
+      "reference": 6.38390559114629,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 18",
+      "actual": 6.518325976428474,
+      "reference": 6.51832277181996,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test pred 20",
+      "actual": 6.636798027942271,
+      "reference": 6.63679421169212,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test rand_sd",
+      "actual": 0.20026105723201826,
+      "reference": 0.20026109,
+      "tolerance": 0.003,
+      "passed": true
+    },
+    {
+      "key": "exponential_linear test resid_sd",
+      "actual": 0.06583889041262699,
+      "reference": 0.065838889499631,
+      "tolerance": 0.003,
+      "passed": true
+    }
+  ],
+  "published": [
+    {
+      "method": "rmst",
+      "subjects": 312,
+      "input_sha256": "235a21174838db397da3796bd85a1e6b32d06ff634dfdf5f89476d4a5cca9cd2",
+      "printed": [
+        7.146,
+        7.283,
+        -0.137,
+        0.981
+      ],
+      "actual": [
+        7.146492996298778,
+        7.2834157611682535,
+        -0.13692276486947552,
+        0.9812007484730608
+      ],
+      "passed": true
+    },
+    {
+      "method": "weibull",
+      "subjects": 26,
+      "input_sha256": "9c87d49a5c2c104f69362f8696bcad3729220cdeafaa812bbad5dc09818b2a19",
+      "printed": [
+        0.5152
+      ],
+      "actual": [
+        0.5151644523989282
+      ],
+      "passed": true
+    },
+    {
+      "method": "lognormal",
+      "subjects": 227,
+      "input_sha256": "fdd6c3e97c4a6cace3da98c327e5193c17bd22bbffff2646a4ac31a9415560c2",
+      "printed": [
+        0.52195
+      ],
+      "actual": [
+        0.5219528794489905
+      ],
+      "passed": true
+    },
+    {
+      "method": "stratified_cox",
+      "subjects": 213,
+      "input_sha256": "d88fa931881cb56bebb6139f2f808a40e60f4d01abd92b5cbcef5f539e4d14af",
+      "printed": [
+        -0.516
+      ],
+      "actual": [
+        -0.516035549650845
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

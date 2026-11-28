@@ -1,0 +1,36 @@
+{
+  "source": "https://www-sop.inria.fr/members/Sebastien.Benzekry/DONNEES/data_table.xlsx",
+  "sha256": "554a2f23ba30aa451667e081a99d1ed93436f4e014336c26ca318b2d656f971e",
+  "rows_used": 92,
+  "animals": 10,
+  "first_common_day": 11,
+  "scope": "Single cohort, first common measured day onward; independent R nlme reanalysis. No published same-model parameter target or treatment contrast.",
+  "fits": {
+    "gompertz": {
+      "R": [
+        5.3682597846635,
+        1.57338626310177,
+        -2.84026989642667
+      ],
+      "python": [
+        5.368283967064306,
+        1.5735546406322956,
+        -2.8405069969942858
+      ],
+      "max_abs": 0.0002371005676158333
+    },
+    "exponential_linear": {
+      "R": [
+        5.43992353027203,
+        -1.5192461139054,
+        2.03151840971506
+      ],
+      "python": [
+        5.439994181486688,
+        -1.5193924555542968,
+        2.032077348673897
+      ],
+      "max_abs": 0.0005589389588371851
+    }
+  }
+}

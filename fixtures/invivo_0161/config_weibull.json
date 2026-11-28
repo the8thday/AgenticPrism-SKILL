@@ -1,0 +1,24 @@
+{
+  "analysis_type": "survival_model",
+  "input": "weibull.csv",
+  "source": "Synthetic seed 161011, purpose-built fixture.",
+  "study": {
+    "time_unit": "day",
+    "time_origin": "Synthetic randomization",
+    "endpoint": "First simulated event",
+    "censoring_rationale": "Independent time to censoring generated separately.",
+    "rationale": "Independent subjects."
+  },
+  "comparison": {
+    "arms": [
+      "control",
+      "test"
+    ],
+    "control_arm": "control",
+    "covariates": []
+  },
+  "model": {
+    "method": "weibull",
+    "rationale": "Declared synthetic model for the fixed validation design."
+  }
+}

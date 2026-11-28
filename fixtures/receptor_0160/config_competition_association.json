@@ -1,0 +1,20 @@
+{
+  "analysis_type": "competition_association",
+  "input": "competition_association.csv",
+  "source": "Synthetic, seed 1600602.",
+  "design": {
+    "endpoint": "synthetic response",
+    "response_unit": "signal",
+    "concentration_unit": "M",
+    "independent_unit": "independent_endpoint_per_row",
+    "independence_rationale": "Independently generated endpoint errors; no serial unit rereads."
+  },
+  "model": {
+    "tracer_kon_M_min": 10000000.0,
+    "tracer_koff_per_min": 0.065,
+    "tracer_concentration_M": 1e-08,
+    "tracer_source": "Known generating constants for the labelled ligand.",
+    "simultaneous_addition_rationale": "Vacant receptor and simultaneous addition at time zero.",
+    "constant_free_ligands_rationale": "Synthetic reservoir, constant free concentrations."
+  }
+}

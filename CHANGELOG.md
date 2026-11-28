@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.1 — survival and nonlinear tumor growth
+
+Opt-in RMST, AFT, stratified Cox and nonlinear tumor-growth models, with a standalone operational agonist curve. [Release evidence](validation/RELEASE_0.16.1.md).
+
+## 0.16.0 — receptor pharmacology
+
+Schild/Gaddum, Black–Leff transduction and pathway bias, and Motulsky–Mahan competition association with explicit assay declarations. See the [release evidence](validation/RELEASE_0.16.0.md).
+
 ## Installer: synchronized folders (2026-11-10)
 
 No runtime package or numerical change; still 0.15.4. A real install by the ChatGPT desktop app cloned into

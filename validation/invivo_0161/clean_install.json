@@ -1,0 +1,52 @@
+{
+  "commit": "4d2d8796833590c9ae5c6ca21338e5ed6711aafa",
+  "version": "0.16.1",
+  "source_files_exact": 149,
+  "artifacts": {
+    "dist/agentic_prism-0.16.1-py3-none-any.whl": "dcb463e333b070d7a93d9aacf71d1c88fd5299c714479f5fe7fd5e6a599d8b46",
+    "dist/agentic_prism-0.16.1.tar.gz": "eb42b751a113936d8d589d20ba73bac524e486683a8f7ebf5ee297787dff80de"
+  },
+  "isolated_wheel_checks": [
+    {
+      "fixture": "invivo_0161/config_rmst.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "invivo_0161/config_weibull.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "invivo_0161/config_lognormal.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "invivo_0161/config_stratified_cox.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "invivo_0161/config_gompertz.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "invivo_0161/config_exponential_linear.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "invivo_0161/config_operational_agonism.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "receptor_0160/config_operational_bias.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "receptor_0160/config_competition_association.json",
+      "scientific_artifacts": 5
+    },
+    {
+      "fixture": "schild_0160/config_free.json",
+      "scientific_artifacts": 5
+    }
+  ],
+  "passed": true
+}

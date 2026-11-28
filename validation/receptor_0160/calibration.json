@@ -1,0 +1,94 @@
+{
+  "seed": 1600601,
+  "repeats": 100,
+  "scenarios": [
+    {
+      "method": "bias",
+      "stress": false,
+      "reported": {
+        "count": 100,
+        "total": 100,
+        "rate": 1.0,
+        "mcse": 0.0
+      },
+      "conditional_coverage": {
+        "delta_delta_log10_tau_KA": {
+          "count": 93,
+          "total": 100,
+          "rate": 0.93,
+          "mcse": 0.02551470164434614
+        }
+      },
+      "passed": true
+    },
+    {
+      "method": "bias",
+      "stress": true,
+      "reported": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0,
+        "mcse": 0.0
+      },
+      "conditional_coverage": {
+        "delta_delta_log10_tau_KA": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "mcse": null
+        }
+      },
+      "passed": true
+    },
+    {
+      "method": "kinetics",
+      "stress": false,
+      "reported": {
+        "count": 100,
+        "total": 100,
+        "rate": 1.0,
+        "mcse": 0.0
+      },
+      "conditional_coverage": {
+        "kon_M_min": {
+          "count": 91,
+          "total": 100,
+          "rate": 0.91,
+          "mcse": 0.028618176042508364
+        },
+        "koff_per_min": {
+          "count": 94,
+          "total": 100,
+          "rate": 0.94,
+          "mcse": 0.023748684174075843
+        }
+      },
+      "passed": true
+    },
+    {
+      "method": "kinetics",
+      "stress": true,
+      "reported": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0,
+        "mcse": 0.0
+      },
+      "conditional_coverage": {
+        "kon_M_min": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "mcse": null
+        },
+        "koff_per_min": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "mcse": null
+        }
+      },
+      "passed": true
+    }
+  ]
+}

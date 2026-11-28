@@ -1,0 +1,37 @@
+{
+  "analysis_type": "operational_bias",
+  "input": "operational_bias.csv",
+  "source": "Synthetic, seed 1600602.",
+  "design": {
+    "endpoint": "synthetic response",
+    "response_unit": "signal",
+    "concentration_unit": "M",
+    "independent_unit": "independent_endpoint_per_row",
+    "independence_rationale": "Independently generated endpoint errors; no serial unit rereads."
+  },
+  "model": {
+    "pathways": [
+      "P1",
+      "P2"
+    ],
+    "ligands": [
+      "reference",
+      "test"
+    ],
+    "pairing_rationale": "Each simulated experiment contains both pathways and ligands.",
+    "systems": {
+      "P1": {
+        "basal": 0.0,
+        "maximum": 100.0,
+        "slope": 1.0,
+        "source": "Independent fixed simulation constants."
+      },
+      "P2": {
+        "basal": 0.0,
+        "maximum": 100.0,
+        "slope": 1.0,
+        "source": "Independent fixed simulation constants."
+      }
+    }
+  }
+}

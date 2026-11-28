@@ -68,3 +68,5 @@ run `agentic-prism analyze --config CONFIG --output NEW_DIRECTORY`, then
 `arm_day_summary.csv`, `diagnostics.json` and `report.html`. Start from the
 [synthetic example](../../fixtures/tumor_growth_synthetic/config.json); never
 copy its removal or dropout statements. Evidence: [0.8.0 validation](../../validation/RELEASE_0.8.0.md).
+
+For prespecified Gompertz or continuous exponential-linear growth of positive volumes, use analysis_type tumor_growth_model and the [nonlinear growth contract](references/nonlinear-growth.md). Report only the supported target day and respect informative removal, curvature and transition withholding.

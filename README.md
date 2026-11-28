@@ -23,6 +23,14 @@ Each method is checked against established implementations, calibrated by
 simulation, and tested with a real agent on misuse scenarios
 ([how](#tested-with-a-real-agent-not-only-numerically)).
 
+## Local development 0.16.1 — survival and tumor growth
+
+RMST differences and ratios, Weibull/lognormal time ratios, stratified Cox, and Gompertz/exponential-linear growth with animal random effects are opt-in. A standalone Black–Leff curve also runs without a bias panel. [Examples and evidence](validation/RELEASE_0.16.1.md)
+
+## 0.16.0 — receptor pharmacology
+
+Schild/Gaddum pA2, Black–Leff operational transduction and paired pathway bias, and Motulsky–Mahan competitor kinetics are available through the [specialist](skills/receptor-pharmacology/SKILL.md). Numerical comparisons, observed interval coverage and open literature gates are in the [release record](validation/RELEASE_0.16.0.md).
+
 ## Read GraphPad project files (experimental)
 
 [import-prism](skills/import-prism/SKILL.md) reads `.prism` and `.pzfx` locally,
@@ -360,6 +368,7 @@ See [release evidence](validation/RELEASE_0.12.1.md) for retained misses and unm
 | Any stage | Multivariable structure | [exploratory-multivariate](skills/exploratory-multivariate/SKILL.md) | PCA with parallel analysis, k-means or hierarchical clustering, gap statistic, bootstrap stability; no p-values, clusters are not subtypes |
 | Pharmacology and screening | Growth-rate-corrected drug response | [growth-rate-inhibition](skills/growth-rate-inhibition/SKILL.md) | GR values and GR50/GEC50/GRinf/GRmax/GR_AOC (Hafner 2016) |
 | | Ranking candidates against a benchmark | [potency-ranking](skills/potency-ranking/SKILL.md) | Paired log EC50 differences within experiments, Holm p values and Bonferroni simultaneous intervals |
+| Receptor pharmacology (development checkout) | Functional pA2 and Schild slope | [receptor-pharmacology](skills/receptor-pharmacology/SKILL.md) | Shared-shape global fits with independent preparations. [Development evidence](validation/SCHILD_0.16.0_DEVELOPMENT.md) |
 | In vitro function | Enzyme inhibition Ki and mechanism | [enzyme-inhibition](skills/enzyme-inhibition/SKILL.md) | Declared-mechanism global fit, profile intervals, descriptive model comparison, opt-in Morrison tight binding |
 | | Responder or mortality counts per dose | [quantal-dose-response](skills/quantal-dose-response/SKILL.md) | Probit/logit/cloglog ED50/LD50 with Fieller limits, natural response, Finney heterogeneity, parallel-line potency |
 | In vivo efficacy | Pathology and other ordered scores | [ordinal-scores](skills/ordinal-scores/SKILL.md) | Proportional odds with profile intervals and group LR test |

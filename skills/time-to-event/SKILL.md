@@ -115,3 +115,5 @@ Fine–Gray coverage 0.952 (n 200) and 0.957 (n 60), Gray type I error 0.051,
 cause-specific coverage 0.964. The published worked-example gate is unmet; live-agent
 misuse scenarios passed ([live-agent results](../../validation/agent-scenarios/0.13.1/RESULTS.md)). See [the 0.13.1 record](../../validation/RELEASE_0.13.1.md) and the
 [contract](references/input-and-model.md).
+
+For prespecified RMST, Weibull/lognormal AFT or a stratified Cox model, use analysis_type survival_model and the [additional survival contract](references/survival-models.md). Record the horizon, distribution or stratification variable before fitting. State whether the estimate is a time, a time ratio or a within-stratum hazard ratio.

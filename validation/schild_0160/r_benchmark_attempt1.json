@@ -1,0 +1,50 @@
+{
+  "input": "fixtures/schild_0160/synthetic.csv",
+  "outcome": "Benchmark harness stopped when it attempted to read a withheld primary pA2 for the unit-slope fit on data generated with slope 0.84.",
+  "rows": [
+    {
+      "mode": "free",
+      "status": "reported",
+      "diagnostics": [],
+      "lack_of_fit": {
+        "df": [
+          49,
+          110
+        ],
+        "p_value": 0.11833673201840358,
+        "alpha": 0.01
+      },
+      "audit_fit": {
+        "bottom": 3.877435384616522,
+        "top": 96.7652816098424,
+        "control_log10_ec50_M": -8.118660234346542,
+        "hill_slope": 1.1906432253984296,
+        "pA2": 8.254492503461467,
+        "schild_slope": 0.8123922916708575
+      }
+    },
+    {
+      "mode": "fixed_one",
+      "status": "withheld",
+      "diagnostics": [
+        "replicate lack-of-fit F test p < 0.01"
+      ],
+      "lack_of_fit": {
+        "df": [
+          50,
+          110
+        ],
+        "p_value": 0.004559091536107838,
+        "alpha": 0.01
+      },
+      "audit_fit": {
+        "bottom": 3.9131478906173633,
+        "top": 96.74355552827255,
+        "control_log10_ec50_M": -8.07570518766755,
+        "hill_slope": 1.1930045270317686,
+        "pA2": 8.05443074370524,
+        "schild_slope": 1.0
+      }
+    }
+  ]
+}

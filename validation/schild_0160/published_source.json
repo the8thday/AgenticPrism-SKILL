@@ -1,0 +1,27 @@
+{
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10698194.1/41467_2023_43718_MOESM9_ESM.xlsx",
+  "sha256": "c1b05be94abd13cbdcb0731e0076f3d644d631f79438d44de188e99eb64f65c8",
+  "scope": "Post-hoc two-stage linear recheck only; different estimator from the new global model. Normalized assay values, no assumption of independent response units across rows.",
+  "assays": [
+    {
+      "source_curve": "S14a",
+      "agonist_levels": 12,
+      "numeric_curve_responses": 180,
+      "source_schild_plot": "S14c",
+      "points": 4,
+      "slope": 0.9020364000000001,
+      "linear_pA2": 9.181616063387242,
+      "printed_linear_pA2": 9.1
+    },
+    {
+      "source_curve": "S14b",
+      "agonist_levels": 11,
+      "numeric_curve_responses": 131,
+      "source_schild_plot": "S14d",
+      "points": 3,
+      "slope": 1.5200000000000002,
+      "linear_pA2": 7.881578947368421,
+      "printed_linear_pA2": 7.9
+    }
+  ]
+}

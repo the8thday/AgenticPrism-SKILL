@@ -1,0 +1,142 @@
+{
+  "seed": 1601007,
+  "replicates": 100,
+  "scenarios": [
+    {
+      "model": "rmst",
+      "sparse": false,
+      "reported": {
+        "count": 100,
+        "total": 100,
+        "rate": 1.0,
+        "mcse": 0.0
+      },
+      "coverage": {
+        "count": 98,
+        "total": 100,
+        "rate": 0.98,
+        "mcse": 0.014000000000000005
+      },
+      "passed": true
+    },
+    {
+      "model": "weibull",
+      "sparse": false,
+      "reported": {
+        "count": 99,
+        "total": 100,
+        "rate": 0.99,
+        "mcse": 0.009949874371066205
+      },
+      "coverage": {
+        "count": 95,
+        "total": 99,
+        "rate": 0.9595959595959596,
+        "mcse": 0.019789690695126563
+      },
+      "passed": true
+    },
+    {
+      "model": "lognormal",
+      "sparse": false,
+      "reported": {
+        "count": 99,
+        "total": 100,
+        "rate": 0.99,
+        "mcse": 0.009949874371066205
+      },
+      "coverage": {
+        "count": 93,
+        "total": 99,
+        "rate": 0.9393939393939394,
+        "mcse": 0.023980835366759577
+      },
+      "passed": true
+    },
+    {
+      "model": "stratified_cox",
+      "sparse": false,
+      "reported": {
+        "count": 100,
+        "total": 100,
+        "rate": 1.0,
+        "mcse": 0.0
+      },
+      "coverage": {
+        "count": 92,
+        "total": 100,
+        "rate": 0.92,
+        "mcse": 0.027129319932501065
+      },
+      "passed": true
+    },
+    {
+      "model": "gompertz",
+      "sparse": false,
+      "reported": {
+        "count": 99,
+        "total": 100,
+        "rate": 0.99,
+        "mcse": 0.009949874371066205
+      },
+      "coverage": {
+        "count": 93,
+        "total": 99,
+        "rate": 0.9393939393939394,
+        "mcse": 0.023980835366759577
+      },
+      "passed": true
+    },
+    {
+      "model": "gompertz",
+      "sparse": true,
+      "reported": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0,
+        "mcse": 0.0
+      },
+      "coverage": {
+        "count": 0,
+        "total": 0,
+        "rate": null,
+        "mcse": null
+      },
+      "passed": true
+    },
+    {
+      "model": "exponential_linear",
+      "sparse": false,
+      "reported": {
+        "count": 100,
+        "total": 100,
+        "rate": 1.0,
+        "mcse": 0.0
+      },
+      "coverage": {
+        "count": 93,
+        "total": 100,
+        "rate": 0.93,
+        "mcse": 0.02551470164434614
+      },
+      "passed": true
+    },
+    {
+      "model": "exponential_linear",
+      "sparse": true,
+      "reported": {
+        "count": 0,
+        "total": 100,
+        "rate": 0.0,
+        "mcse": 0.0
+      },
+      "coverage": {
+        "count": 0,
+        "total": 0,
+        "rate": null,
+        "mcse": null
+      },
+      "passed": true
+    }
+  ]
+}
