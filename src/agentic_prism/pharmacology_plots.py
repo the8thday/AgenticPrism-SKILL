@@ -13,6 +13,9 @@ def render(run,result,style):
  if result['analysis_type']=='drug_combination':
   context=result['primary']['assay_context']
   for model in dict.fromkeys(c['model'] for c in result['primary']['cells']):
+   from .combination import MODEL_ASSUMPTIONS
+   if model not in MODEL_ASSUMPTIONS:
+    raise ValueError("Unexpected saved combination model")
    cells=[c for c in result['primary']['cells'] if c['model']==model];aa=sorted({c['dose_a'] for c in cells});bb=sorted({c['dose_b'] for c in cells});ix={(c['dose_a'],c['dose_b']):c['mean'] for c in cells}
    x=np.array([[np.nan if ix[a,b] is None else ix[a,b] for b in bb] for a in aa]);finite=x[np.isfinite(x)];lim=max(1,float(np.max(abs(finite)))) if len(finite) else 1
    with plt.rc_context(rc):

@@ -141,8 +141,8 @@ def render_simple(run, style=None, annotate_significance=False):
                    for f in result["fits"] if f.get("qc") for level in f["qc"]["levels"]]
         if qc_rows:
             rows += "<h2>标准品回算质控</h2>" + "".join(
-                f"<p>{html.escape(f['plate_id'])}：{f['qc']['n_passing']}/{f['qc']['n_levels']} 个水平通过（需要 ≥{f['qc']['n_required']}）；"
-                f"本板标准品通过范围 {f['qc']['lloq_input_unit'] if f['qc']['accepted'] else '—'} – {f['qc']['uloq_input_unit'] if f['qc']['accepted'] else '—'}；"
+                f"<p>{html.escape(f['plate_id'])}：{html.escape(str(f['qc']['n_passing']))}/{html.escape(str(f['qc']['n_levels']))} 个水平通过（需要 ≥{html.escape(str(f['qc']['n_required']))}）；"
+                f"本板标准品通过范围 {html.escape(str(f['qc']['lloq_input_unit'])) if f['qc']['accepted'] else '—'} – {html.escape(str(f['qc']['uloq_input_unit'])) if f['qc']['accepted'] else '—'}；"
                 f"{'标准曲线接受' if f['qc']['accepted'] else '标准曲线未通过质控，未知样本不报告'}</p>" for f in result["fits"] if f.get("qc"))
             rows += _table(qc_rows, [("plate_id", "板"), ("nominal_input_unit", "标称浓度"), ("n_wells", "孔数"),
                                      ("mean_back_calculated_input_unit", "回算均值"), ("recovery", "回收率"), ("cv", "CV"),

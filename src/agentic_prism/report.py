@@ -13,7 +13,7 @@ from matplotlib import font_manager
 from .workflow import verify_run, dump, sha
 from . import plot_style as pstyle
 from .plot_style import THEMES  # noqa: F401  (re-exported for the other renderers)
-from .report_shell import CSS, data_uri, style_select, switch_script, theme_figures  # noqa: F401
+from .report_shell import fill_template, CSS, data_uri, style_select, switch_script, theme_figures  # noqa: F401
 STATUS = {"estimated": "可报告的模型估计", "limited": "无法可靠报告精确 KD", "failed": "拟合失败",
           "within_range": "量程内", "below_range": "低于量程", "above_range": "高于量程", "unknown": "未确定"}
 CI_STATUS = {"not_computed": "未计算", "noise_scale_not_estimable": "无法估计噪声尺度",
@@ -142,10 +142,10 @@ def render_report(run, style=None):
         if fit["status"] == "failed":
             labels.insert(0, "这条曲线没有生成拟合线。")
         imgs = theme_figures(figures, key, style, f"{cid} 结合曲线与残差", THEMES, r["export_formats"])
-        card = f'''<article id="{key}" class="curve"><div class="curve-head"><h3>{html.escape(cid)}</h3><span class="badge {fit['status']}">{STATUS[fit['status']]}</span></div>
+        card = f'''<article id="{key}" class="curve"><div class="curve-head"><h3>{html.escape(cid)}</h3><span class="badge {html.escape(str(fit['status']))}">{STATUS[fit['status']]}</span></div>
 <p class="metric">{html.escape(fit['interpretation'])} <strong>{report_value}</strong> {'nM' if fit['reportable'] else ''}</p>
 <p>{cfg['uncertainty']['level']:.0%} KD 区间：{html.escape(ci)} · {STATUS[fit['range_status']]}</p>
-<p class="muted">基线 {format_num(fit['baseline'])} · 振幅 {format_num(fit['amplitude'])} {html.escape(fit['response_unit'])}；此版本不计算这两个参数的区间。纳入 {fit['n_included']}/{fit['n_total']} 点。</p>
+<p class="muted">基线 {format_num(fit['baseline'])} · 振幅 {format_num(fit['amplitude'])} {html.escape(fit['response_unit'])}；此版本不计算这两个参数的区间。纳入 {html.escape(str(fit['n_included']))}/{html.escape(str(fit['n_total']))} 点。</p>
 {imgs}<p class="caption">观测点与模型线；同曲线同浓度若有多个纳入读数，显示其均值 ± SD，拟合仍使用各读数。零浓度独立展示。残差 = 观测 − 预测（log 模式为 log10 之差）；灰叉表示未参与目标函数的残差。红叉为明确排除的观测。不显示曲线置信带。</p>
 {''.join('<p class="notice">'+html.escape(s)+'</p>' for s in labels)}</article>'''
         cards.append(card)
@@ -155,7 +155,7 @@ def render_report(run, style=None):
     if (run / "interpretation_facts.json").exists():
         download_names.append("interpretation_facts.json")
     downloads = " ".join(f'<a download="{name}" href="{data_uri(run/name)}">{name}</a>' for name in download_names)
-    summary_rows = "".join(f'<tr><td>{html.escape(s["sample_id"])}</td><td>{s["n_experiments"]}</td><td>{format_num(s["geometric_mean_kd_M"], 1e9)}</td><td>{format_num(s["ci_low_M"], 1e9)} – {format_num(s["ci_high_M"], 1e9)}</td><td>{SUMMARY_STATUS.get(s["status"], s["status"])}</td></tr>' for s in results["summaries"])
+    summary_rows = "".join(f'<tr><td>{html.escape(s["sample_id"])}</td><td>{html.escape(str(s["n_experiments"]))}</td><td>{format_num(s["geometric_mean_kd_M"], 1e9)}</td><td>{format_num(s["ci_low_M"], 1e9)} – {format_num(s["ci_high_M"], 1e9)}</td><td>{html.escape(SUMMARY_STATUS.get(s["status"], s["status"]))}</td></tr>' for s in results["summaries"])
     controls = style_select(THEMES, style) if r["allow_style_switch"] else f'<div class="toolbar"><span>图形风格：{html.escape(style)}</span></div>'
     template = '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>AgenticPrism · 平衡 KD 分析</title>
 <style>@@CSS@@</style></head><body><header><div class="eyebrow">AGENTICPRISM / EQUILIBRIUM BINDING</div><h1>平衡结合 · KD 分析</h1><p>@@COUNT@@ 条曲线 · @@REPORTABLE@@ 条可报告模型估计。原始观测、模型结果与限制共同呈现。</p><nav><a href="#overview">结果概览</a><a href="#curves">曲线与诊断</a><a href="#methods">方法与来源</a><a href="#downloads">下载与复现</a></nav></header><main>
@@ -172,10 +172,9 @@ def render_report(run, style=None):
                     "METHOD": html.escape(f"残差尺度 {cfg['fit']['residual_scale']}；权重 {cfg['fit']['weighting']}；基线 {cfg['fit']['baseline_mode']}；KD 区间方法 {cfg['uncertainty']['parameter_ci']}。"),
                     "ASSAY": html.escape(cfg["assay"]["rationale"]), "SOURCE": html.escape(cfg["source"]),
                     "CONFIG": html.escape(json.dumps(cfg, ensure_ascii=False, indent=2)), "SENS": html.escape((run / "sensitivity.csv").read_text()),
-                    "DOWNLOADS": downloads, "HASH": manifest["input_sha256"], "VERSION": manifest["package_version"],
+                    "DOWNLOADS": downloads, "HASH": html.escape(manifest["input_sha256"]), "VERSION": html.escape(manifest["package_version"]),
                     "FONT": html.escape(f"图形字体 {latin}; CJK {cjk or 'unavailable (plots use Latin labels)'}"), "SCRIPT": switch_script(style), "CSS": CSS}
-    for key, value in replacements.items():
-        template = template.replace("@@" + key + "@@", value)
+    template = fill_template(template, replacements, style)
     (run / "report.html").write_text(template)
     dump(run / "render_manifest.json", {"created_utc": datetime.now(timezone.utc).isoformat(), "initial_style": style,
          "actual_fonts": {"latin": latin, "cjk": cjk}, "themes": THEMES, "figures": figures_meta,

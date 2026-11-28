@@ -1,5 +1,6 @@
 """Shared HTML shell for every report: one stylesheet, one page scaffold, one figure block."""
 import base64
+import hashlib
 import html
 import json
 import re
@@ -95,7 +96,24 @@ def style_select(themes, style, note="切换风格只改变图形外观；数据
             f'<span>{html.escape(note)}</span></div>')
 
 
+def content_policy(style):
+    """Allow only the built-in style switcher to execute in an offline report."""
+    script = switch_script(style).removeprefix("<script>").removesuffix("</script>")
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    policy = (f"default-src 'none'; script-src 'sha256-{digest}'; img-src data:; "
+              "style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'")
+    return f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
+
+
+def fill_template(template, fields, style):
+    # Substitute only original template slots; literal field content is data.
+    template = template.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + content_policy(style), 1)
+    return re.sub(r"@@([A-Z]+)@@", lambda m: fields[m[1]], template)
+
+
 def switch_script(style):
+    if style not in STYLE_LABELS:
+        raise ValueError("Unsupported report style")
     value = json.dumps(style)
     return _SWITCH_SCRIPT % (value, value)
 
@@ -127,11 +145,12 @@ def table_wrap(table_html):
 
 def page(title, *, eyebrow, heading, lede="", nav=(), body, footer="", style=None, themes=None):
     """Complete standalone HTML document. ``body`` is trusted HTML; text arguments are escaped here."""
+    policy = content_policy(style or "standard")
     nav_html = ("<nav>" + "".join(f'<a href="#{html.escape(anchor)}">{html.escape(label)}</a>' for anchor, label in nav)
                 + "</nav>") if nav else ""
     toolbar = f'<div class="panel">{style_select(themes, style)}</div>' if style and themes and len(themes) > 1 else ""
     script = switch_script(style) if toolbar else ""
-    return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+    return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">{policy}'
             '<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">'
             f'<title>{html.escape(title)}</title><style>{CSS}</style></head><body>'
             f'<header><div class="eyebrow">{html.escape(eyebrow)}</div><h1>{html.escape(heading)}</h1>'
@@ -147,7 +166,7 @@ def section(anchor, heading, content, card=True):
 
 def downloads(pairs):
     """``pairs`` of (label, href) → a row of download chips; href may be a data URI or a relative path."""
-    return '<div class="downloads">' + "".join(f'<a download="{html.escape(label)}" href="{href}">{html.escape(label)}</a>'
+    return '<div class="downloads">' + "".join(f'<a download="{html.escape(label)}" href="{html.escape(href)}">{html.escape(label)}</a>'
                                                for label, href in pairs) + '</div>'
 
 

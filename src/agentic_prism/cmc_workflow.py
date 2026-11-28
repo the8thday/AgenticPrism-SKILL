@@ -6,6 +6,7 @@ import importlib.metadata
 import json
 import platform
 import shutil
+import tempfile
 import numpy as np
 from . import __version__, stability, potency_assay, comparability, specifications
 from .workflow import dump, sha, implementation_hash, verify_run
@@ -13,9 +14,39 @@ from .workflow import dump, sha, implementation_hash, verify_run
 
 def import_dose_runs(d, base, out, cfg):
     """Reuse verified dose_fit/equivalence results without a second curve fitter."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    upstream = out / "upstream"
+    if upstream.exists() or upstream.is_symlink():
+        raise FileExistsError("Upstream snapshot directory must be new")
+    with tempfile.TemporaryDirectory(dir=out) as staging:
+        snapshots = Path(staging) / "upstream"
+        snapshots.mkdir()
+        imported = _stage_dose_runs(d, base, snapshots)
+        snapshots.rename(upstream)
+    return imported
+
+
+def _stage_dose_runs(d, base, snapshots):
     rows=[]; copied={}; seen=set(); references=set()
     for row in d.to_dict('records'):
-        folder=(base/row['dose_run']).resolve(); manifest=verify_run(folder)
+        source = (base / row['dose_run']).resolve()
+        if source not in copied:
+            manifest = verify_run(source, expected_type="dose_response_4pl")
+            folder = snapshots / str(len(copied))
+            folder.mkdir()
+            for name in [*manifest["scientific_artifacts_sha256"], "manifest.json"]:
+                relative_name = Path(name.replace("\\", "/"))
+                origin = source / relative_name
+                target = folder / relative_name
+                if not origin.resolve().is_relative_to(source) or not target.resolve().is_relative_to(folder):
+                    raise ValueError("Upstream artifact outside snapshot directory")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(origin, target)
+            if verify_run(folder, expected_type="dose_response_4pl") != manifest:
+                raise ValueError("Scientific manifest changed during import")
+            copied[source] = folder
+        folder = copied[source]
         source_cfg=json.loads((folder/'config.resolved.json').read_text())
         r=json.loads((folder/'results.json').read_text())
         if r['analysis_type']!='dose_response_4pl': raise ValueError('dose_run must be a verified dose-response analysis')
@@ -32,18 +63,14 @@ def import_dose_runs(d, base, out, cfg):
         eq=c.get('parallelism_equivalence')
         if source_cfg['comparison_settings']['parallelism_method']!='equivalence':
             raise ValueError('Upstream dose-response must use prespecified equivalence parallelism')
-        if folder not in copied:
-            dest=out/'upstream'/str(len(copied)); dest.mkdir(parents=True)
-            for name in [*manifest['scientific_artifacts_sha256'],'manifest.json']:
-                target=dest/name; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(folder/name,target)
-            copied[folder]=str(dest.relative_to(out))
+        relative = str(Path("upstream") / folder.name)
         rp=c.get('relative_potency')
         # Failed fits have no RP. Keep their diagnostic and withhold the entire
         # analysis; never substitute a numerical potency for an unestimated fit.
-        rows.append({**row,'dose_run':copied[folder], 'relative_potency':rp,
+        rows.append({**row,'dose_run':relative, 'relative_potency':rp,
             'reference_quality':'pass' if rf['reportable'] and c['reportable'] else 'fail',
             'parallelism':'pass' if eq and eq.get('equivalent') is True else 'fail',
-            'fit_source':copied[folder]+'/results.json#/comparisons/'+str(r['comparisons'].index(c)),
+            'fit_source':relative+'/results.json#/comparisons/'+str(r['comparisons'].index(c)),
             'upstream_diagnostics':c['diagnostics']})
     import pandas as pd
     return pd.DataFrame(rows)

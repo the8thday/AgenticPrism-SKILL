@@ -603,6 +603,11 @@ never refits. Curve-fitting reports embed figures and downloads in one HTML file
 precision reports display results offline but link to adjacent artifact files;
 copy their complete run directory to preserve downloads.
 
+In the development checkout, `verify` checks required artifacts and matches the
+scientific file inventory to the manifest before hashing. Keep personal notes
+outside the run folder and copy files as regular files when transferring a run.
+The hashes establish consistency with the supplied manifest.
+
 Start new data from a fixture config, and fill in the applicability evidence
 according to the input contract:
 

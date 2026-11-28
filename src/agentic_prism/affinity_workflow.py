@@ -98,7 +98,7 @@ def analyze_affinity(config_path,output,render=True):
 
 
 def render_affinity(run,style=None):
-    run=Path(run); verify_run(run); cfg=json.loads((run/'config.resolved.json').read_text())
+    run=Path(run); manifest=verify_run(run); cfg=json.loads((run/'config.resolved.json').read_text())
     facts=json.loads((run/'interpretation_facts.json').read_text()); r=json.loads((run/'results.json').read_text())
     style=style or cfg['report']['plot_style']
     if style not in ('standard','prism_like'): raise ValueError('Unsupported style')
@@ -141,7 +141,7 @@ def render_affinity(run,style=None):
            +shell.section('figures','图形',''.join(pictures)))
     page+=shell.section('summary','独立实验汇总',shell.json_block(r['summaries']))
     page+=shell.section('config','配置与证据',shell.json_block({'config':cfg,'evidence':r['validation_evidence']},'完整配置与验证证据'))
-    page+=shell.section('downloads','下载与复现',shell.downloads([(p.name,shell.data_uri(p)) for p in sorted(run.iterdir()) if p.name in verify_run(run)['scientific_artifacts_sha256']]))
+    page+=shell.section('downloads','下载与复现',shell.downloads([(p.name,shell.data_uri(p)) for p in sorted(run.iterdir()) if p.name in manifest['scientific_artifacts_sha256']]))
     page=shell.page(label,eyebrow='AgenticPrism / '+cfg['analysis_type'].replace('_',' '),heading=label,
                     lede='结合模型、可报告状态与限制共同呈现；未通过项目只保留审计值。',
                     nav=[('must','必须披露'),('results','结果'),('figures','图形'),('summary','汇总'),('config','配置'),('downloads','下载')],body=page,

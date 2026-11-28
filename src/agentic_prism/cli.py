@@ -86,6 +86,8 @@ def main():
                               "interpretation": "Read reportable/status and diagnostics; exit zero means execution completed, not scientific validation"}, ensure_ascii=False))
             return 3 if failed else 0
         if args.command == "render":
+            from .workflow import verify_run
+            verify_run(args.run)
             cfg = json.loads((Path(args.run)/"config.resolved.json").read_text())
             from .extension_workflow import TYPES, render_extension
             if cfg["analysis_type"] in TYPES:

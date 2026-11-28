@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from .dose_schema import DOSE_UNITS
 from . import plot_style as pstyle
 from .report import THEMES, font_setup, format_num
-from .report_shell import CSS, data_uri, style_select, switch_script, theme_figures
+from .report_shell import fill_template, CSS, data_uri, style_select, switch_script, theme_figures
 from .workflow import dump, sha, verify_run
 DIAG = {
     "insufficient_distinct_doses_or_residual_df": "有效浓度或残差自由度不足；4PL 未拟合。",
@@ -188,10 +188,10 @@ def render_dose(run, style=None):
         constraint = _constraint_text(fit.get("fixed_bottom"), fit.get("fixed_top"))
         weighting = "相对加权 1/Ŷ²" if fit.get("weighting") == "relative" else "未加权"
         cards.append(f'''<article class="dose-curve"><div class="head"><h2>{html.escape(curve_id)}</h2>
-<span class="badge {fit['status']}">{'可报告的模型估计' if fit['reportable'] else '受限或失败'}</span></div>
-<p>{html.escape(fit['sample_id'])} · {html.escape(fit['experiment_id'])} · 有效观测 {fit['n_fit']} / {fit['n_input']} · {fit['n_distinct_positive_doses']} 个正浓度 · {weighting} · {constraint} · {html.escape(fit['ci_status'])}</p>
+<span class="badge {html.escape(str(fit['status']))}">{'可报告的模型估计' if fit['reportable'] else '受限或失败'}</span></div>
+<p>{html.escape(fit['sample_id'])} · {html.escape(fit['experiment_id'])} · 有效观测 {html.escape(str(fit['n_fit']))} / {html.escape(str(fit['n_input']))} · {html.escape(str(fit['n_distinct_positive_doses']))} 个正浓度 · {weighting} · {constraint} · {html.escape(fit['ci_status'])}</p>
 <div class="table-wrap"><table><tr><th>参数</th><th>估计</th><th>区间 / 单位</th></tr>
-<tr><td>{fit['endpoint']}（相对平台中点）</td><td>{midpoint}</td><td>{interval}</td></tr>
+<tr><td>{html.escape(str(fit['endpoint']))}（相对平台中点）</td><td>{midpoint}</td><td>{interval}</td></tr>
 {_model_rows(fit, factor, unit, response_unit)}
 <tr><td>RMSE（响应尺度）</td><td>{format_num(fit['rmse'])}</td><td>{html.escape(response_unit)}</td></tr></table></div>
 {notices}{_figure_block(folder, key, style, curve_id + f" {model_label} 曲线及残差")}<p class="caption">点为逐条原始观测，线为 {model_label}；下图残差为观测减预测。横轴使用输入单位 {html.escape(unit)}。零剂量对照如存在，放在左侧单独的线性小图中（短横线为模型在零剂量的取值），不画到虚构的对数浓度上。风格切换不改变数值或坐标范围。</p></article>''')
@@ -199,7 +199,7 @@ def render_dose(run, style=None):
     summaries = results.get("summaries", [])
     summary_html = ""
     if summaries:
-        rows = "".join(f'<tr><td>{html.escape(s["sample_id"])}</td><td>{s["n_curves"]}</td><td>{s["n_experiments"]}</td>'
+        rows = "".join(f'<tr><td>{html.escape(s["sample_id"])}</td><td>{html.escape(str(s["n_curves"]))}</td><td>{html.escape(str(s["n_experiments"]))}</td>'
                        f'<td>{format_num(s["geometric_mean_input_unit"])} {html.escape(s["input_unit"] or "") if s["geometric_mean_input_unit"] is not None else ""}</td>'
                        f'<td>{_fmt_range(s["ci_low_input_unit"], s["ci_high_input_unit"])}</td>'
                        f'<td>{html.escape(SUMMARY_STATUS.get(s["status"], s["status"]))}</td></tr>' for s in summaries)
@@ -252,7 +252,7 @@ def render_dose(run, style=None):
         rp = format_num(c["relative_potency"]) if c["reportable"] else "不报告精确值"
         rp_ci = _fmt_range(*c["rp_ci"]) if c["reportable"] else "—"
         notices = "".join(f'<p class="notice">{html.escape(DIAG.get(code, code))}</p>' for code in c["diagnostics"])
-        f_row = lambda t: (f'F({t["df_numerator"]}, {t["df_denominator"]}) = {t["F"]:.3g}, p = {t["p_value"]:.3g}' if t else "—")
+        f_row = lambda t: (f'F({html.escape(str(t["df_numerator"]))}, {html.escape(str(t["df_denominator"]))}) = {t["F"]:.3g}, p = {t["p_value"]:.3g}' if t else "—")
         eq = c.get("parallelism_equivalence")
         equivalence_rows = ""
         if eq:
@@ -260,7 +260,7 @@ def render_dose(run, style=None):
                      "top_difference_test_minus_reference": "Top 差（待测−参比）"}
             for t in eq["tests"]:
                 verdict = "界限内" if t["within"] else "未检验" if t["within"] is None else "超出界限"
-                equivalence_rows += (f'<tr><td>平行性等效：{label.get(t["parameter"], t["parameter"])}</td><td>{format_num(t["estimate"])}，'
+                equivalence_rows += (f'<tr><td>平行性等效：{html.escape(label.get(t["parameter"], t["parameter"]))}</td><td>{format_num(t["estimate"])}，'
                                      f'{eq["confidence_level"]:.0%} 区间 {_fmt_range(*t["ci"])}</td><td>预设界限 {_fmt_range(*t["limits"])}：{verdict}</td></tr>')
             equivalence_rows += (f'<tr><td>平行性等效结论</td><td>{"等效（全部区间在界限内）" if eq["equivalent"] else "未证明等效"}</td>'
                                  f'<td>各自独立拟合、合并残差方差的 Wald 区间；界限来源：{html.escape(eq["rationale"])}</td></tr>')
@@ -270,18 +270,18 @@ def render_dose(run, style=None):
             equivalence_rows += (f'<tr><td>RP 接受界限</td><td>{_fmt_range(*acc["limits"])}</td>'
                                  f'<td>{verdict}；依据：{html.escape(acc["rationale"])}</td></tr>')
         comparison_html += f'''<article class="dose-curve"><div class="head"><h2>{html.escape(c["comparison_id"])}</h2>
-<span class="badge {c['status']}">{'可报告的相对效价' if c['reportable'] else '受限或失败'}</span></div>
+<span class="badge {html.escape(str(c['status']))}">{'可报告的相对效价' if c['reportable'] else '受限或失败'}</span></div>
 <p>参比 {html.escape(c["reference_curve"])}（{html.escape(c["reference_sample"])}）· 待测 {html.escape(c["test_curve"])}（{html.escape(c["test_sample"])}）</p>
 <div class="table-wrap"><table><tr><th>量</th><th>估计</th><th>说明</th></tr>
 <tr><td>相对效价 RP</td><td>{rp}</td><td>{cfg["uncertainty"]["level"]:.0%} profile-F 区间 {rp_ci}；RP = C50参比 / C50待测，&gt;1 表示待测更强</td></tr>
 <tr><td>平行模型 C50（参比 / 待测）</td><td>{format_num(pm.get("reference_c50_canonical"), 1 / factor)} / {format_num(pm.get("test_c50_canonical"), 1 / factor)} {html.escape(unit)}</td><td>共享 Bottom {format_num(pm.get("bottom"))}、Top {format_num(pm.get("top"))}、Hill {format_num(pm.get("hill_slope_signed"))}</td></tr>
-<tr><td>平行性 F 检验{"（仅供参考）" if eq else ""}</td><td>{f_row(par)}</td><td>平行模型 vs 各自独立拟合；{"判定依据为下方等效性界限" if eq else f'α = {cfg["comparison_settings"]["parallelism_alpha"]}'}</td></tr>
+<tr><td>平行性 F 检验{"（仅供参考）" if eq else ""}</td><td>{f_row(par)}</td><td>平行模型 vs 各自独立拟合；{"判定依据为下方等效性界限" if eq else f'α = {html.escape(str(cfg["comparison_settings"]["parallelism_alpha"]))}'}</td></tr>
 {equivalence_rows}<tr><td>C50 是否不同</td><td>{f_row(shared)}</td><td>共享 C50（平台、斜率各自）vs 各自独立拟合</td></tr>
 <tr><td>单独拟合 C50 之比</td><td>{format_num(c["individual_c50_ratio"])}</td><td>描述性，不带区间</td></tr></table></div>
 {notices}{_figure_block(folder, key, style, c["comparison_id"] + " 平行模型比较")}<p class="caption">点为两条曲线的正剂量观测，线为共享平台与斜率的平行 4PL。F 检验是统计显著性检验，不是等效性检验：精密的实验可能以很小的非平行拒绝平行性，粗糙的实验也可能无法发现真实的非平行。</p></article>'''
     potency = results.get("potency_summaries", [])
     if comparisons:
-        rows = "".join(f'<tr><td>{html.escape(p["test_sample"])} vs {html.escape(p["reference_sample"])}</td><td>{p["n_experiments"]}</td>'
+        rows = "".join(f'<tr><td>{html.escape(p["test_sample"])} vs {html.escape(p["reference_sample"])}</td><td>{html.escape(str(p["n_experiments"]))}</td>'
                        f'<td>{format_num(p["geometric_mean_rp"])}</td><td>{_fmt_range(p["ci_low"], p["ci_high"])}</td>'
                        f'<td>{html.escape(SUMMARY_STATUS.get(p["status"], p["status"]))}'
                        + ('' if "rp_acceptance_within" not in p else
@@ -293,7 +293,7 @@ def render_dose(run, style=None):
                            '<p class="caption">每次比较只用同一实验内的参比与待测曲线；跨实验汇总时对各实验的 log RP 等权取均值并给出 Student-t 区间。任一比较不可报告则整组不汇总。</p></section>'
                            + comparison_html)
 
-    downloads = " ".join(f'<a download="{p.name}" href="{data_uri(p)}">{p.name}</a>' for p in sorted(run.iterdir())
+    downloads = " ".join(f'<a download="{html.escape(p.name)}" href="{data_uri(p)}">{html.escape(p.name)}</a>' for p in sorted(run.iterdir())
                          if p.is_file() and (p.name in manifest["scientific_artifacts_sha256"] or p.name == "manifest.json"))
     fit_cfg = cfg["fit"]
     weighting = ("相对加权：最小化 Σ((Y−Ŷ)/Ŷ)²，Ŷ 为曲线值（Prism 的 1/Y² 相对加权），适用于噪声与信号成比例的读数"
@@ -308,11 +308,10 @@ def render_dose(run, style=None):
                     "CONSTRAINT": html.escape(_constraint_text(fit_cfg.get("fixed_bottom"), fit_cfg.get("fixed_top"))),
                     "CI": html.escape(f"{cfg['uncertainty']['method']}，水平 {cfg['uncertainty']['level']:.0%}；在每个候选 log10(C50) 上重新优化 Hill 斜率与平台，使用估计噪声尺度的 profile-F 阈值"),
                     "CONFIG": html.escape(json.dumps(cfg, ensure_ascii=False, indent=2)),
-                    "DOWNLOADS": downloads, "HASH": manifest["input_sha256"],
-                    "VERSION": manifest["package_version"], "CONTROLS": style_select(THEMES, style),
+                    "DOWNLOADS": downloads, "HASH": html.escape(manifest["input_sha256"]),
+                    "VERSION": html.escape(manifest["package_version"]), "CONTROLS": style_select(THEMES, style),
                     "SCRIPT": switch_script(style), "CSS": CSS}
-    for key, value in replacements.items():
-        doc = doc.replace("@@" + key + "@@", value)
+    doc = fill_template(doc, replacements, style)
     (run / "report.html").write_text(doc)
     dump(run / "render_manifest.json", {"analysis_type": "dose_response_4pl",
          "created_utc": datetime.now(timezone.utc).isoformat(), "initial_style": style,
@@ -330,7 +329,7 @@ def _model_rows(fit, factor, unit, response_unit):
         second = fit["second_phase"] or {}
         ci = second.get("ci_canonical") or [None, None]
         peak = fit["peak"] or {}
-        return (f"<tr><td>{fit['endpoint']}₂（第二相中点）</td><td>{format_num(second.get('half_response_input_unit')) + ' ' + unit if fit['reportable'] else '不报告精确值'}</td>"
+        return (f"<tr><td>{html.escape(str(fit['endpoint']))}₂（第二相中点）</td><td>{format_num(second.get('half_response_input_unit')) + ' ' + unit if fit['reportable'] else '不报告精确值'}</td>"
                 f"<td>{_fmt_range(ci[0], ci[1], 1. / factor, unit) if fit['reportable'] else '—'}</td></tr>"
                 f"<tr><td>Plateau1 / 中间平台 / Plateau2</td><td>{format_num(fit['plateau_1'])} / {format_num(fit['middle_plateau'])} / {format_num(fit['plateau_2'])}</td><td>{ru}</td></tr>"
                 f"<tr><td>Hill slope（第一相 / 第二相）</td><td>{format_num(fit['hill_slope_signed'])} / {format_num(second.get('hill_slope_signed'))}</td><td>两相按声明的第一相方向计</td></tr>"

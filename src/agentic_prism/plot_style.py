@@ -98,6 +98,8 @@ def finish(fig, token):
 
 def save(fig, stem, token, dpi, formats=("svg", "pdf", "png")):
     """Finish and write ``stem.<ext>`` for each format, then close the figure."""
+    if not set(formats) <= {"svg", "pdf", "png"}:
+        raise ValueError("Unsupported figure export format")
     finish(fig, token)
     for ext in formats:
         fig.savefig(f"{stem}.{ext}", dpi=dpi, facecolor="white")

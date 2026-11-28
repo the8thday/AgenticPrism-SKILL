@@ -1,10 +1,13 @@
 """Analysis artifacts are independent of render artifacts and Agent prose."""
 from datetime import datetime, timezone
 from pathlib import Path
+import csv
 import hashlib
 import importlib.metadata
 import json
 import platform
+import re
+import stat
 import shutil
 import numpy as np
 import pandas as pd
@@ -135,10 +138,129 @@ def analyze(config_path, output, render=True):
     return out
 
 
-def verify_run(run):
+def _scientific_files(run):
+    # Inventory from the filesystem first. Only canonical names observed here can
+    # be opened or returned to a downstream importer.
+    scientific = {}
+    def walk_error(error):
+        raise error
+
+    for parent, directories, files in run.walk(on_error=walk_error):
+        for name in directories + files:
+            path = parent / name
+            mode = path.lstat()
+            if path.is_symlink() or path.is_junction():
+                raise ValueError(f"Linked run artifact: {name}")
+            if stat.S_ISDIR(mode.st_mode):
+                continue
+            if not stat.S_ISREG(mode.st_mode) or mode.st_nlink != 1:
+                raise ValueError(f"Expected a regular, unlinked run artifact: {name}")
+            relative = path.relative_to(run)
+            if relative.parts[0] == "figures" or relative.as_posix() in {
+                "manifest.json", "render_manifest.json", "report.html"
+            } or name == ".DS_Store":
+                continue
+            canonical = relative.as_posix()
+            if "\\" in canonical:
+                raise ValueError(f"Ambiguous scientific artifact name: {canonical}")
+            scientific[canonical] = path
+    return scientific
+
+
+def _required_artifacts(kind, release, config):
+    required = {"results.json", "config.resolved.json"}
+    if kind not in ("sample_size", "fih_dose"):
+        required.add("input.csv")
+    # Most later methods shipped with facts. Six original modules gained them
+    # in later releases; the first facts for longitudinal runs shipped in 0.8.1.
+    first_facts = {
+        "equilibrium_binding": (0, 11, 0), "binding_kinetics": (0, 12, 0),
+        "group_comparison": (0, 11, 1), "multi_group_comparison": (0, 11, 1),
+        "dose_response_4pl": (0, 13, 0), "elisa_quantification": (0, 13, 0),
+    }
+    if release >= first_facts.get(kind, (0, 8, 1)):
+        required.add("interpretation_facts.json")
+    table_workflows = {"dose_response_4pl", "binding_kinetics", "equilibrium_binding",
+                       "cell_binding", "elisa_quantification", "group_comparison",
+                       "multi_group_comparison", "nonparametric", "mmrm", "repeated_measures",
+                       "tumor_growth", "time_to_event"}
+    if kind in table_workflows:
+        required.update({"normalized_data.csv", "preprocessing_log.json", "rerun.txt"})
+    if kind in {"equilibrium_binding", "cell_binding", "binding_kinetics", "dose_response_4pl"}:
+        required.add("predictions.csv")
+    if kind == "equilibrium_binding" and config.get("model") == "one_site_with_baseline":
+        required.update({"residuals.csv", "sample_summary.csv", "sensitivity.csv",
+                         "fit_results.csv", "diagnostics.json"})
+    if kind == "dose_response_4pl":
+        required.update({"curve_grid.csv", "fit_results.csv", "diagnostics.json"})
+        if "effect_levels" in config:
+            required.update({"effect_endpoints.csv", "endpoint_summaries.csv"})
+        if release >= (0, 4, 0):
+            required.add("sample_summary.csv")
+        if config.get("comparisons") and config.get("comparison_settings", {}).get("parallelism_method") == "equivalence":
+            required.add("parallelism_equivalence.csv")
+        if config.get("comparisons"):
+            required.update({"comparisons.csv", "comparison_grid.csv", "potency_summary.csv"})
+    if kind == "binding_kinetics" and config.get("steady_state", {}).get("enabled"):
+        required.add("steady_state.json")
+    if kind in {"binding_kinetics", "dose_response_4pl"} and config.get("provenance"):
+        required.add("source_provenance.json")
+    if kind == "potency_assay" and config.get("input_mode") == "dose_runs":
+        required.update({"input.original.csv", "per_run_import.json"})
+    return required
+
+
+def _verify_dose_snapshots(run, hashes):
+    with (run / "input.csv").open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream)
+        if "dose_run" not in (rows.fieldnames or ()):
+            raise ValueError("Missing upstream snapshot column")
+        snapshots = {row["dose_run"].replace("\\", "/") for row in rows}
+    if not snapshots:
+        raise ValueError("Missing upstream dose snapshots")
+    for name in snapshots:
+        if not re.fullmatch(r"upstream/(0|[1-9][0-9]*)", name) or f"{name}/manifest.json" not in hashes:
+            raise ValueError("Missing or invalid upstream dose snapshot")
+        verify_run(run / name, expected_type="dose_response_4pl")
+
+
+def verify_run(run, *, expected_type=None):
     run = Path(run)
+    scientific = _scientific_files(run)
     manifest = json.loads((run / "manifest.json").read_text())
-    for name, expected in manifest["scientific_artifacts_sha256"].items():
-        if sha(run / name) != expected:
+    if type(manifest.get("schema_version")) is not int or manifest["schema_version"] != 1:
+        raise ValueError("Unsupported scientific manifest schema")
+    version = manifest.get("package_version")
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("Invalid package version in scientific manifest")
+    hashes = manifest.get("scientific_artifacts_sha256")
+    if not isinstance(hashes, dict):
+        raise ValueError("Missing scientific artifact hashes")
+    # A Windows v1 manifest can be verified after transfer to a POSIX host.
+    hashes = {name.replace("\\", "/"): digest for name, digest in hashes.items()}
+    if len(hashes) != len(manifest["scientific_artifacts_sha256"]):
+        raise ValueError("Ambiguous scientific artifact name")
+    if set(hashes) != scientific.keys():
+        mismatch = sorted(set(hashes).symmetric_difference(scientific))[0]
+        raise ValueError(f"Scientific artifact inventory changed: {mismatch}")
+    if missing := {"results.json", "config.resolved.json"}.difference(hashes):
+        raise ValueError(f"Missing required scientific artifacts: {sorted(missing)}")
+    kind = manifest.get("analysis_type", "equilibrium_binding")
+    if expected_type is not None and kind != expected_type:
+        raise ValueError(f"Expected a verified {expected_type} analysis")
+    release = tuple(map(int, version.split(".")))
+    for name, path in scientific.items():
+        if sha(path) != hashes[name]:
             raise ValueError(f"Scientific artifact changed: {name}")
+    config = json.loads(scientific["config.resolved.json"].read_text())
+    if config.get("analysis_type", "equilibrium_binding") != kind:
+        raise ValueError("Scientific manifest and configuration disagree on analysis type")
+    required = _required_artifacts(kind, release, config)
+    if missing := required.difference(hashes):
+        raise ValueError(f"Missing required scientific artifacts: {sorted(missing)}")
+    original = "input.original.csv" if kind == "potency_assay" and config.get("input_mode") == "dose_runs" else "input.csv"
+    if manifest.get("input_sha256") != hashes.get(original) or (original != "input.csv" and original not in hashes):
+        raise ValueError("Scientific input hash changed")
+    if original == "input.original.csv":
+        _verify_dose_snapshots(run, hashes)
     return manifest

@@ -443,6 +443,9 @@ Linux 和 Windows 预期可用，但 CI 尚未实际运行。见 [0.7.1 验证�
 不重新拟合。曲线拟合报告内嵌图形与下载；ADA、方差组件和方法学验证报告可离线阅读结果，
 下载链接指向同目录文件，请复制整个运行目录以保留下载。
 
+开发版的 `verify` 先检查必需文件，并将目录中的科学文件与清单逐项核对，再校验哈希。
+请把个人笔记保存在运行目录以外，转移运行目录时使用普通文件。哈希核对确认文件与所提供的清单一致。
+
 新数据可以从对应的 fixture 配置开始，并按各 Skill 的输入契约填写适用性证据
 （例如[平衡](skills/equilibrium-binding/references/input-schema.md)、
 [耗竭、SET 与竞争](skills/equilibrium-binding/references/affinity-depth.md)、
