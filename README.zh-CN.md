@@ -17,13 +17,28 @@ JSON 配置，调用同一个版本化的 Python 计算包（PK 估计交给锁�
 每个方法都与公认实现比对、用模拟做校准，并用真实 Agent 在误用场景下测试行为
 （[详见](#不只测数值还用真实-agent-测行为)）。
 
-## 本地开发版 0.16.1 — 生存分析与肿瘤生长
+## 0.17.0 — 多供体配对浓度–效应曲线
+
+适用于同一批供体、同一时间点测得的候选物与参照物连续响应。联合非线性混合模型估计两者的 EC50 比和高剂量平台差。预先指定的实测浓度另做供体内配对比较，有独立的报告条件。报告展示各孔原始读数和每位供体的条件拟合曲线。[使用说明与输入要求](skills/donor-curve/SKILL.md) · [示例配置](fixtures/donor_curve/config.json) · [验证结果与限制](validation/RELEASE_0.17.0.md)
+
+## 0.16.1 — 生存分析与肿瘤生长
 
 支持 RMST 差值和比值、Weibull 与对数正态生存时间比、分层 Cox，以及带动物随机效应的 Gompertz 和指数–线性生长模型。单配体也可独立拟合 Black–Leff 曲线。[算例和验收记录](validation/RELEASE_0.16.1.md)
 
 ## 0.16.0 — 受体药理
 
 支持 Schild/Gaddum 功能性 pA₂、Black–Leff 转导参数与配对通路偏倚，以及 Motulsky–Mahan 竞争结合速率。[使用说明](skills/receptor-pharmacology/SKILL.md) · [验证记录与限制](validation/RELEASE_0.16.0.md)
+
+## 导出可编辑的 GraphPad 项目
+
+多供体曲线分析完成后，可将原始复孔、各供体拟合曲线坐标、实测配对差值和终点估计导出到同一个项目。每类数据独立成表，保留单位、报告状态和来源。其他分析可从 CSV 指定 X、Y 和行标题生成可编辑表格。
+
+```bash
+.venv/bin/agentic-prism export-prism --run runs/donor-001 --output donor-curves.pzfx
+.venv/bin/agentic-prism export-prism --run runs/donor-001 --output donor-curves.prism
+```
+
+`.pzfx` 可直接生成，也可复用匹配的 PZFX 图形模板。`.prism` 会调用本机已授权的 GraphPad Prism 10 或更新版本保存，再读回核对数据。本次已验证 PZFX 文件。原生保存仍待 Prism 桌面实测。[下载多供体模拟数据示例（.pzfx）](fixtures/prism_export/multi-donor-curves.pzfx) · [导出用法](skills/export-prism/SKILL.md) · [验证记录](validation/PRISM_EXPORT_2026-11-30.md)
 
 ## 读取 GraphPad 项目文件（实验性）
 
@@ -256,6 +271,7 @@ Bliss、Loewe、HSA、ZIP 组合参考模型与独立矩阵不确定性；HTS �
 | | 群体 PK、非线性与 TMDD | [population-pk](skills/population-pk/SKILL.md) | R nlmixr2 FOCEi：二室线性、Michaelis-Menten 和 QSS-TMDD，带可识别性门槛 |
 | | 受体占有率 | [receptor-occupancy](skills/receptor-occupancy/SKILL.md) | 游离/基线、游离/总受体、结合/饱和；不截断；个体水平汇总；可选暴露–占有率 EC50 |
 | | 首次人体剂量计算 | [first-in-human-dose](skills/first-in-human-dose/SKILL.md) | NOAEL 到 HED/MRSD、MABEL、异速放大人体 PK 和敏感性表；只是设计用数字，绝不是推荐剂量 |
+| 数据导出 | GraphPad 可编辑表格 | [export-prism](skills/export-prism/SKILL.md) | 多供体曲线或 CSV 导出；原生保存依赖 Prism 桌面端 |
 | 数据导入 | GraphPad 项目文件 | [import-prism](skills/import-prism/SKILL.md) | 实验性：提取 `.prism`/`.pzfx` 存储值和表格角色；不做分析 |
 
 [总入口 Skill](skills/agentic-prism/SKILL.md) 按实验目的选择专用 Skill；

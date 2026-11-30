@@ -1,0 +1,17 @@
+{
+  "version": "0.17.0",
+  "archive_commit": "84b828d2bd35d97eb634a1134e2a20b17516a641",
+  "build_source": "clean git archive",
+  "python_source_files_exact": 145,
+  "artifacts": [
+    {
+      "path": "dist/agentic_prism-0.17.0-py3-none-any.whl",
+      "sha256": "4566bba63fa68e587c682890fdf846e2dd7bc6d671f9c21d5e4fc00b0c70dede"
+    },
+    {
+      "path": "dist/agentic_prism-0.17.0.tar.gz",
+      "sha256": "542ab9caa5e1364a01ecad7db65f95979e5393e626fea30b015856c0b18fa451"
+    }
+  ],
+  "superseded_moved": []
+}

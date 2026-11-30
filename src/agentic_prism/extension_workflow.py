@@ -9,10 +9,13 @@ import importlib.metadata
 from .workflow import dump,sha,implementation_hash,verify_run
 from . import __version__
 from .routine import TYPES as ROUTINE_TYPES
-TYPES = set(ROUTINE_TYPES) | {"epitope_binning", "drug_combination", "hts_qc", "sample_size", "thermal_unfolding", "competing_risks", "nested_comparison", "ancova", "curve_auc", "standard_curve", "qpcr_relative", "nonlinear_fit", "location_test", "generalized_regression", "roc_analysis", "rater_agreement", "outlier_screen", "censored_comparison", "potency_ranking", "growth_rate_inhibition", "panel_comparison", "enzyme_inhibition", "receptor_occupancy", "pca", "clustering", "pk_nca", "population_pk", "fih_dose", "quantal_dose_response", "ordinal_regression", "schild_gaddum", "operational_agonism", "operational_bias", "competition_association", "survival_model", "tumor_growth_model"}
+TYPES = set(ROUTINE_TYPES) | {"epitope_binning", "drug_combination", "hts_qc", "sample_size", "thermal_unfolding", "competing_risks", "nested_comparison", "ancova", "curve_auc", "standard_curve", "qpcr_relative", "nonlinear_fit", "location_test", "generalized_regression", "roc_analysis", "rater_agreement", "outlier_screen", "censored_comparison", "potency_ranking", "growth_rate_inhibition", "panel_comparison", "enzyme_inhibition", "receptor_occupancy", "pca", "clustering", "pk_nca", "population_pk", "fih_dose", "quantal_dose_response", "ordinal_regression", "schild_gaddum", "operational_agonism", "operational_bias", "competition_association", "survival_model", "tumor_growth_model", "donor_curve"}
 
 
 def module_for(kind):
+ if kind == 'donor_curve':
+  from . import donor_curve
+  return donor_curve
  if kind in ('survival_model','tumor_growth_model'):
   from . import invivo_depth
   return invivo_depth
@@ -196,6 +199,12 @@ def analyze_extension(config_path,output,render=True):
   if r['analysis_type']=='roc_analysis':
    import pandas as pd
    pd.DataFrame(r['roc_curve']).to_csv(out/'roc_curve.csv',index=False)
+  if r['analysis_type']=='donor_curve':
+   from .donor_curve_report import write_tables
+   from .evidence_donor_curve import EVIDENCE as donor_evidence
+   r['validation_evidence']=donor_evidence
+   r['must_mention'].extend(donor_evidence['notes'])
+   write_tables(out,r)
   dump(out/'results.json',r);write_facts(out)
   (out/'rerun.txt').write_text('agentic-prism analyze --config config.resolved.json --output ../extension-rerun-new\n')
   dump(out/'manifest.json',{'schema_version':1,'analysis_type':cfg['analysis_type'],'package_version':__version__,
@@ -215,6 +224,9 @@ def render_extension(run,style=None,extra_figures=''):
  if style not in ('prism_like','standard'):raise ValueError('Unsupported style')
  show=shell.value_html
  names=[]
+ if r['analysis_type']=='donor_curve':
+  from .donor_curve_report import render
+  names=render(run,r,style)
  if r['analysis_type'] in ('survival_model','tumor_growth_model'):
   from .invivo_depth import render
   names=render(run,r,style)
@@ -310,11 +322,22 @@ def render_extension(run,style=None,extra_figures=''):
   names=render(run,r,style)
  figures=''.join(shell.single_figure(run/'figures',name,name.replace('_',' ')) for name in names)+extra_figures
  title=r['analysis_type'].replace('_',' ')
- body=shell.section('primary','主要结果',show(r['primary']))
+ if r['analysis_type']=='donor_curve':
+  from .donor_curve_report import primary_table
+  title='多供体浓度–效应曲线'
+  primary_html=primary_table(r,cfg['source'])
+ else:primary_html=show(r['primary'])
+ body=shell.section('primary','主要结果',primary_html)
  body+=shell.section('must','必须说明','<ul class="must">'+''.join('<li>'+html.escape(str(m))+'</li>' for m in r['must_mention'])+'</ul>')
  if figures:body+=shell.section('figures','图形',figures)
- body+=shell.section('details','详细结果、诊断与证据','<details><summary>展开全部字段</summary>'+show({k:v for k,v in r.items() if k not in ('primary','must_mention')})+'</details>')
- body+=shell.section('files','可追溯文件',shell.downloads([(n,n) for n in ('results.json','interpretation_facts.json','input.csv','config.resolved.json') if (run/n).exists()]))
+ detail_exclude={'primary','must_mention'}
+ if r['analysis_type']=='donor_curve':
+  detail_exclude.update({'observations','cell_means','predictions','curve_grid'})
+ detail_label='展开详细结果' if r['analysis_type']=='donor_curve' else '展开全部字段'
+ body+=shell.section('details','详细结果、诊断与证据','<details><summary>'+detail_label+'</summary>'+show({k:v for k,v in r.items() if k not in detail_exclude})+'</details>')
+ files=['results.json','interpretation_facts.json','input.csv','config.resolved.json']
+ if r['analysis_type']=='donor_curve':files+=['donor_predictions.csv','observed_donor_differences.csv']
+ body+=shell.section('files','可追溯文件',shell.downloads([(n,n) for n in files if (run/n).exists()]))
  nav=[('primary','主要结果'),('must','必须说明')]+([('figures','图形')] if figures else [])+[('details','详细结果'),('files','可追溯文件')]
  page=shell.page('分析结果 · '+title,eyebrow='AgenticPrism / '+title,heading=title[:1].upper()+title[1:],
                  lede='保存结果的只读呈现；声明的读数、响应尺度、独立性与设计范围限制同样适用。',nav=nav,body=body,

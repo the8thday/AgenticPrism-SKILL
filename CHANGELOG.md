@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 — paired donor curves and editable GraphPad projects
+
+Added the `donor_curve` analysis and specialist for paired continuous endpoints, donor-specific curve displays, candidate/reference EC50 and high-dose contrasts, and a directly observed within-donor contrast at a prespecified concentration. [Validation scope](validation/RELEASE_0.17.0.md).
+
+Added `export-prism` for verified donor-curve runs and selected numeric CSV columns, plus `verify-prism-export` to check saved projects against their sources. Standalone and template-based PZFX are file-tested. Native saving invokes a licensed GraphPad Prism desktop installation and awaits a live desktop acceptance run. [Export evidence](validation/PRISM_EXPORT_2026-11-30.md)
+
 ## 0.16.1 — survival and nonlinear tumor growth
 
 Opt-in RMST, AFT, stratified Cox and nonlinear tumor-growth models, with a standalone operational agonist curve. [Release evidence](validation/RELEASE_0.16.1.md).

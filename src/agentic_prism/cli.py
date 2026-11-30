@@ -5,6 +5,16 @@ from pathlib import Path
 from . import __version__
 
 
+def _add_prism_source_arguments(parser):
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--run", type=Path, help="Verified donor_curve run directory")
+    source.add_argument("--csv", type=Path, help="UTF-8 CSV with named columns")
+    parser.add_argument("--x", help="Numeric X column for an XY table")
+    parser.add_argument("--y", action="append", help="Numeric Y column (repeat for multiple data sets)")
+    parser.add_argument("--row-titles", help="Text column to use as row titles")
+    parser.add_argument("--title", help="CSV table title (defaults to the source filename stem)")
+
+
 def main():
     p = argparse.ArgumentParser(description="AgenticPrism: validated module entry points")
     p.add_argument("--version", action="version", version=__version__)
@@ -36,6 +46,14 @@ def main():
     prism.add_argument("--output", required=True)
     prism_verify = sub.add_parser("verify-prism", help="Verify extraction hashes, not scientific validity")
     prism_verify.add_argument("--run", required=True)
+    export = sub.add_parser("export-prism", help="Write editable GraphPad data tables from a saved run or CSV")
+    _add_prism_source_arguments(export)
+    export.add_argument("--output", required=True, type=Path, help="New .pzfx file or native .prism file")
+    export.add_argument("--template", type=Path, help="Matching .pzfx project to retain existing graph/layout settings")
+    export.add_argument("--prism-app", type=Path, help="Installed GraphPad Prism application for native output")
+    check_export = sub.add_parser("verify-prism-export", help="Compare a saved GraphPad project with its source tables")
+    _add_prism_source_arguments(check_export)
+    check_export.add_argument("--input", required=True, type=Path, help="Project to compare, including native Save As copies")
     doc = sub.add_parser("doctor", help="Report runtime version, Python, dependency pins and collection match")
     doc.add_argument("--collection", help="Skill collection root to compare against (the folder holding skills/)")
     args = p.parse_args()
@@ -66,7 +84,7 @@ def main():
                                   "dose_proportionality": {k: v.get("conclusion", v["status"]) for k, v in dp["parameters"].items()},
                                   "interpretation": "Read per-subject status and must_mention; withheld terminal parameters are not reportable"}, ensure_ascii=False))
                 return 0
-            if result.get("analysis_type") in ("epitope_binning", "drug_combination", "hts_qc", "sample_size", "thermal_unfolding", "competing_risks", "nested_comparison", "ancova", "curve_auc", "standard_curve", "qpcr_relative", "nonlinear_fit", "location_test", "generalized_regression", "roc_analysis", "rater_agreement", "outlier_screen", "censored_comparison", "potency_ranking", "growth_rate_inhibition", "panel_comparison", "enzyme_inhibition", "receptor_occupancy", "pca", "clustering", "fih_dose", "quantal_dose_response", "ordinal_regression", "schild_gaddum", "operational_agonism", "operational_bias", "competition_association", "survival_model", "tumor_growth_model"):
+            if result.get("analysis_type") in ("epitope_binning", "drug_combination", "hts_qc", "sample_size", "thermal_unfolding", "competing_risks", "nested_comparison", "ancova", "curve_auc", "standard_curve", "qpcr_relative", "nonlinear_fit", "location_test", "generalized_regression", "roc_analysis", "rater_agreement", "outlier_screen", "censored_comparison", "potency_ranking", "growth_rate_inhibition", "panel_comparison", "enzyme_inhibition", "receptor_occupancy", "pca", "clustering", "fih_dose", "quantal_dose_response", "ordinal_regression", "schild_gaddum", "operational_agonism", "operational_bias", "competition_association", "survival_model", "tumor_growth_model", "donor_curve"):
                 print(json.dumps({"output": str(out), "analysis_type": result["analysis_type"], "primary": result["primary"]}, ensure_ascii=False))
                 return
             failed = sum(f["status"] == "failed" for f in result["fits"])
@@ -143,6 +161,18 @@ def main():
             from .prism_import import verify_prism_import
             verify_prism_import(args.run)
             print("Extraction artifact hashes verified; scientific validity not assessed")
+        elif args.command in {"export-prism", "verify-prism-export"}:
+            from .prism_export import export_prism, source_tables, verify_export
+            source = dict(run=args.run, csv_path=args.csv, title=args.title,
+                          x_column=args.x, y_columns=args.y, row_title_column=args.row_titles)
+            if args.command == "export-prism":
+                receipt = export_prism(args.output, template=args.template, prism_app=args.prism_app, **source)
+            else:
+                tables = source_tables(**source)
+                digest = verify_export(args.input, tables, args.input.suffix.lower().lstrip("."), ordered=False)
+                receipt = {"input": str(args.input), "data_tables": len(tables),
+                           "verification": "data_sheets_read_back", "sha256": digest}
+            print(json.dumps(receipt, ensure_ascii=False, indent=2))
         elif args.command == "import-surface":
             from .surface_import import import_surface
             print(import_surface(args.manifest, args.output))

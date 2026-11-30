@@ -1,0 +1,20 @@
+{
+  "source_commit": "7ad44939f9de018affd6331982041bef7a623a10",
+  "wheel": "agentic_prism-0.17.0-py3-none-any.whl",
+  "wheel_sha256": "a16906730a982615af1e4692e4ac149fc3b960b1c41183d0ed223ba46a3492e3",
+  "installed_version": "0.17.0",
+  "isolated_installed_module": true,
+  "source_runtime_files_byte_identical_in_wheel_and_installation": {
+    ".py": 149,
+    ".R": 5,
+    ".csv": 3
+  },
+  "number_source_runtime_files": 157,
+  "fresh_donor_tables": 28,
+  "fresh_donor_sha256": "9b8cd9295aa8404faa55da0bf3d8ef7fe51161e730ca3ddd1bf3ddfaa4b26600",
+  "known_donor_tables": 28,
+  "known_donor_sha256": "5fc77d5255577db4cc3139d39542b57ed3c1b03e5652d83f3d995c2df2f348ef",
+  "csv_tables": 1,
+  "csv_sha256": "d567cfb4561442fac4a7f6ecdc903420c85ede7281fd6515b4b396f2e021c889",
+  "donor_scientific_artifacts_verified": 7
+}

@@ -23,13 +23,28 @@ Each method is checked against established implementations, calibrated by
 simulation, and tested with a real agent on misuse scenarios
 ([how](#tested-with-a-real-agent-not-only-numerically)).
 
-## Local development 0.16.1 — survival and tumor growth
+## 0.17.0 — paired donor concentration–response curves
+
+Compare a candidate with a reference measured in the same donors at one time point. The joint nonlinear mixed model estimates the candidate/reference EC50 ratio and the difference in high-dose responses. A directly observed paired contrast at a prespecified concentration has its own support checks. Reports show individual wells and conditional donor curves. [Specialist and input contract](skills/donor-curve/SKILL.md) · [Example config](fixtures/donor_curve/config.json) · [Evidence and limitations](validation/RELEASE_0.17.0.md)
+
+## 0.16.1 — survival and tumor growth
 
 RMST differences and ratios, Weibull/lognormal time ratios, stratified Cox, and Gompertz/exponential-linear growth with animal random effects are opt-in. A standalone Black–Leff curve also runs without a bias panel. [Examples and evidence](validation/RELEASE_0.16.1.md)
 
 ## 0.16.0 — receptor pharmacology
 
 Schild/Gaddum pA2, Black–Leff operational transduction and paired pathway bias, and Motulsky–Mahan competitor kinetics are available through the [specialist](skills/receptor-pharmacology/SKILL.md). Numerical comparisons, observed interval coverage and open literature gates are in the [release record](validation/RELEASE_0.16.0.md).
+
+## Export editable GraphPad projects
+
+Export a saved donor-curve analysis as editable tables for the original technical wells, conditional fitted coordinates, observed paired differences and endpoint estimates. For other workflows, select numeric columns from a CSV to produce an XY or Column sheet.
+
+```bash
+.venv/bin/agentic-prism export-prism --run runs/donor-001 --output donor-curves.pzfx
+.venv/bin/agentic-prism export-prism --run runs/donor-001 --output donor-curves.prism
+```
+
+PZFX works directly and can reuse a matching graph/layout template. Native saving calls a licensed local GraphPad Prism 10 or later on macOS or Windows. The command reads the saved data back before publishing a file. PZFX has file-level verification. The native desktop save awaits a live acceptance run. [Download the synthetic donor example (.pzfx)](fixtures/prism_export/multi-donor-curves.pzfx) · [Export instructions](skills/export-prism/SKILL.md) · [Verification record](validation/PRISM_EXPORT_2026-11-30.md)
 
 ## Read GraphPad project files (experimental)
 
@@ -376,6 +391,7 @@ See [release evidence](validation/RELEASE_0.12.1.md) for retained misses and unm
 | | Population PK, nonlinear and TMDD | [population-pk](skills/population-pk/SKILL.md) | R nlmixr2 FOCEi: two-compartment linear, Michaelis-Menten and QSS-TMDD with identifiability gates |
 | | Receptor occupancy | [receptor-occupancy](skills/receptor-occupancy/SKILL.md) | Free/baseline, free/total, bound/saturation; no clipping; subject-level summaries; optional exposure-occupancy EC50 |
 | | First-in-human dose calculations | [first-in-human-dose](skills/first-in-human-dose/SKILL.md) | NOAEL to HED/MRSD, MABEL, allometric human PK and sensitivity tables; design numbers, never a recommended dose |
+| Data export | Editable GraphPad data sheets | [export-prism](skills/export-prism/SKILL.md) | Saved donor curves and numeric CSV. Native saving requires Prism desktop. |
 | Data import | GraphPad project files | [import-prism](skills/import-prism/SKILL.md) | Experimental: extracts stored `.prism`/`.pzfx` values and table roles; no analysis |
 
 The [router Skill](skills/agentic-prism/SKILL.md) picks the specialist from the

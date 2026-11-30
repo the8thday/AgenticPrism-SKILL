@@ -1,0 +1,135 @@
+{
+  "fixture_sha256": "8b4d99c934dd23b52b6272fbd915be3044f5d415edf76b0c4b5b8ada31fdbe60",
+  "oracle_sha256": "7e10c0d21e0aa050b8a26ad1eec12c8ea997b2680710b04317ef62a9f7d92c0a",
+  "engine": "R 4.6.0 nlme 3.1.169",
+  "r_stderr": "",
+  "registered_plan_commit": "3841399",
+  "checks": [
+    {
+      "parameter": "baseline",
+      "runtime": 5.0265509356074105,
+      "oracle": 5.02975839271973,
+      "discrepancy": 0.0032074571123192896,
+      "absolute_tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "parameter": "emax_reference",
+      "runtime": 72.29730866245484,
+      "oracle": 72.288665028591,
+      "discrepancy": 0.008643633863840705,
+      "absolute_tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "parameter": "emax_candidate",
+      "runtime": 84.69865121869474,
+      "oracle": 84.6919115429841,
+      "discrepancy": 0.006739675710633719,
+      "absolute_tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "parameter": "emax_difference",
+      "runtime": 12.401342556239904,
+      "oracle": 12.4032465143931,
+      "discrepancy": 0.0019039581531963279,
+      "absolute_tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "parameter": "log_ec50_reference",
+      "runtime": 0.6984337770140405,
+      "oracle": 0.698198785531159,
+      "discrepancy": 0.00023499148288153027,
+      "absolute_tolerance": 0.06,
+      "passed": true
+    },
+    {
+      "parameter": "log_ec50_candidate",
+      "runtime": -0.24854211116472666,
+      "oracle": -0.248591566385983,
+      "discrepancy": 4.945522125635038e-05,
+      "absolute_tolerance": 0.06,
+      "passed": true
+    },
+    {
+      "parameter": "log_ec50_ratio",
+      "runtime": -0.9469758881787672,
+      "oracle": -0.946790351917141,
+      "discrepancy": 0.00018553626162620684,
+      "absolute_tolerance": 0.06,
+      "passed": true
+    },
+    {
+      "parameter": "hill",
+      "runtime": 1.287049852205909,
+      "oracle": 1.28863085878881,
+      "discrepancy": 0.0015810065829009456,
+      "absolute_tolerance": 0.07,
+      "passed": true
+    },
+    {
+      "parameter": "sd_emax",
+      "runtime": 3.4035644801091283,
+      "oracle": 3.4034608,
+      "discrepancy": 0.00010368010912831238,
+      "absolute_tolerance": 0.5,
+      "passed": true
+    },
+    {
+      "parameter": "sd_log_ec50",
+      "runtime": 0.1782273485952035,
+      "oracle": 0.1782428,
+      "discrepancy": 1.5451404796501533e-05,
+      "absolute_tolerance": 0.06,
+      "passed": true
+    },
+    {
+      "parameter": "residual_sd",
+      "runtime": 1.7429898971105648,
+      "oracle": 1.7429462,
+      "discrepancy": 4.3697110564844266e-05,
+      "absolute_tolerance": 0.15,
+      "passed": true
+    },
+    {
+      "parameter": "measured_estimate",
+      "runtime": 27.194990431420834,
+      "oracle": 27.1949904314208,
+      "discrepancy": 3.552713678800501e-14,
+      "absolute_tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "parameter": "measured_lower",
+      "runtime": 25.724877286184345,
+      "oracle": 25.7248772861843,
+      "discrepancy": 4.618527782440651e-14,
+      "absolute_tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "parameter": "measured_upper",
+      "runtime": 28.665103576657323,
+      "oracle": 28.6651035766573,
+      "discrepancy": 2.1316282072803006e-14,
+      "absolute_tolerance": 1e-08,
+      "passed": true
+    }
+  ],
+  "post_hoc_unbounded_se_comparison": [
+    {
+      "parameter": "log_ratio_se",
+      "runtime": 0.028322882999538238,
+      "oracle": 0.0283639622809755,
+      "relative_difference": -0.00144829135754474
+    },
+    {
+      "parameter": "emax_difference_se",
+      "runtime": 0.4179290347500934,
+      "oracle": 0.417964529811797,
+      "relative_difference": -8.49236219149172e-05
+    }
+  ]
+}

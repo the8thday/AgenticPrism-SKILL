@@ -12,6 +12,8 @@ profile intervals and range gates. Read [effect levels and 4PL reliability](refe
 for these requests. Default 4PL now withholds fits with significant lack of fit
 or structured residuals; never report an endpoint/RP from those audit estimates.
 
+For a joint fit of a candidate and reference across paired donors with donor variation in EC50 and high-dose response, use [donor-curve](../donor-curve/SKILL.md).
+
 Use this specialist for a measured response across a concentration series when a four-parameter, symmetric sigmoid is scientifically appropriate. Read the [input and model contract](references/input-and-model.md) before configuring new data. This module reports **relative EC50 or IC50**, the concentration halfway between fitted (or fixed) Bottom and Top. It is the absolute Y=50 concentration only when the plateaus are fixed at 0 and 100 on a normalized scale.
 
 1. Establish the tested agent, assay endpoint, what the response measures, dose units, whether X contains linear or log10 concentrations, the observed curve direction, and whether a plateau midpoint is the intended quantity. `endpoint=IC50` does not itself imply that the measured response falls: an inhibition-percent readout may rise with dose. Do not copy fixture applicability flags into real assays without checking them.

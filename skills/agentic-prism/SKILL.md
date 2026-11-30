@@ -1,6 +1,6 @@
 ---
 name: agentic-prism
-description: Extract GraphPad .prism/.pzfx files. Offer an optional pre-analysis discussion, assess data suitability, and route multivariable regression/GLM or Prism-style analysis by experimental purpose to equilibrium KD, BLI/SPR kinetics (multi- or single-cycle), 4PL EC50/IC50 and relative potency, ELISA standard-curve quantification, time-to-event survival analysis, tumor growth curves, CMC stability, replicated potency across runs, lot comparability, tolerance intervals and process capability, scoped two-group and one-way multi-group statistics, rank tests, ADA cut points with sensitivity and drug tolerance, bioanalytical method validation, precision variance components, or repeated-measures ANOVA, random-intercept models and marginal US/AR(1) MMRM. Also ROC, kappa/ICC agreement, outlier flagging, below-LLOQ censored comparisons, multi-candidate potency ranking, GR metrics, multi-outcome panels, enzyme Ki and receptor occupancy. Route PK/NCA and population PK to prototype R guidance using PKNCA and nlmixr2.
+description: Read and export GraphPad .prism/.pzfx projects. Offer an optional pre-analysis discussion, assess data suitability, and route multivariable regression/GLM or Prism-style analysis by experimental purpose to equilibrium KD, BLI/SPR kinetics (multi- or single-cycle), 4PL EC50/IC50 and relative potency, ELISA standard-curve quantification, time-to-event survival analysis, tumor growth curves, CMC stability, replicated potency across runs, lot comparability, tolerance intervals and process capability, scoped two-group and one-way multi-group statistics, rank tests, ADA cut points with sensitivity and drug tolerance, bioanalytical method validation, precision variance components, or repeated-measures ANOVA, random-intercept models and marginal US/AR(1) MMRM. Also ROC, kappa/ICC agreement, outlier flagging, below-LLOQ censored comparisons, multi-candidate potency ranking, GR metrics, multi-outcome panels, enzyme Ki and receptor occupancy. Route PK/NCA and population PK to the PKNCA and nlmixr2 bridges.
 ---
 
 # AgenticPrism
@@ -9,7 +9,9 @@ Use this entry point when the user asks for Prism-like analysis without selectin
 a specific module, or asks to combine analyses. For an explicit supported task,
 the specialist can be used directly.
 
-For `.prism` or `.pzfx` files, first use [import-prism](../import-prism/SKILL.md)
+For an editable GraphPad output project, use [export-prism](../export-prism/SKILL.md). A file export can use an existing run and does not require a new fit.
+
+For reading existing `.prism` or `.pzfx` files, use [import-prism](../import-prism/SKILL.md)
 to preserve stored values and explain their roles. Extraction alone is not a new
 analysis and does not require the discussion choice. Read its compatibility
 report before mapping a chosen table into a specialist's input contract.
@@ -19,6 +21,8 @@ For a new analysis, first follow the shared [optional discussion and data-assess
 For one outcome with multiple predictors, Gaussian linear regression, binary/grouped-binomial Logistic regression or Poisson count/rate models, read [multivariable-regression](../multivariable-regression/SKILL.md). Establish independent units, predictor coding and the estimand; this does not cover repeated/clustered GLMM/GEE or ROC.
 
 For a prespecified RMST horizon, AFT time ratio or stratified Cox effect, use [time-to-event](../time-to-event/SKILL.md). For Gompertz or exponential-linear tumor growth with animal random effects, use [tumor-growth](../tumor-growth/SKILL.md).
+
+For paired raw concentration–response curves from multiple independent donors at one endpoint and time point, route to [donor-curve](../donor-curve/SKILL.md). Use [potency-ranking](../potency-ranking/SKILL.md) for input consisting of already estimated C50 values from independent experiments.
 
 For Schild pA2, Black–Leff transduction and paired pathway bias, or Motulsky–Mahan competition association, consult [receptor-pharmacology](../receptor-pharmacology/SKILL.md).
 

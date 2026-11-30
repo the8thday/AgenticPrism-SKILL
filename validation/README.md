@@ -1,4 +1,8 @@
-# Validation — AgenticPrism development 0.15.4
+# Validation — AgenticPrism development 0.17.0
+
+## Paired donor curves (0.17.0)
+
+[Development evidence and remaining limits](RELEASE_0.17.0.md) for the joint model, observed-dose contrasts, donor-by-drug diagnostics and release checks.
 
 ## Plain-request install from GitHub (2026-11-10)
 

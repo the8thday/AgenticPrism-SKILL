@@ -1,0 +1,24 @@
+{
+  "archive_commit": "84b828d2bd35d97eb634a1134e2a20b17516a641",
+  "package_version": "0.17.0",
+  "installed_in_isolated_venv": true,
+  "offline_wheel": true,
+  "source_and_R_resource_files_exact": 153,
+  "installed_CLI_checks": [
+    {
+      "case": "paired",
+      "verified_scientific_artifacts": 7,
+      "render_rechecked": true
+    },
+    {
+      "case": "truncated",
+      "verified_scientific_artifacts": 7,
+      "render_rechecked": true
+    },
+    {
+      "case": "prior_rmst",
+      "verified_scientific_artifacts": 5,
+      "render_rechecked": true
+    }
+  ]
+}

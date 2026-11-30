@@ -1,0 +1,12 @@
+[
+  {
+    "previous_path": "dist/agentic_prism-0.16.1-py3-none-any.whl",
+    "preserved_path": "dist/superseded/agentic_prism-0.16.1-py3-none-any.whl",
+    "sha256": "dcb463e333b070d7a93d9aacf71d1c88fd5299c714479f5fe7fd5e6a599d8b46"
+  },
+  {
+    "previous_path": "dist/agentic_prism-0.16.1.tar.gz",
+    "preserved_path": "dist/superseded/agentic_prism-0.16.1.tar.gz",
+    "sha256": "eb42b751a113936d8d589d20ba73bac524e486683a8f7ebf5ee297787dff80de"
+  }
+]

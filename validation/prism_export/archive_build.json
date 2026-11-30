@@ -1,0 +1,31 @@
+{
+  "version": "0.17.0",
+  "archive_commit": "7ad44939f9de018affd6331982041bef7a623a10",
+  "build_source": "clean git archive",
+  "python_source_files_exact": 149,
+  "artifacts": [
+    {
+      "path": "dist/agentic_prism-0.17.0-py3-none-any.whl",
+      "sha256": "a16906730a982615af1e4692e4ac149fc3b960b1c41183d0ed223ba46a3492e3"
+    },
+    {
+      "path": "dist/agentic_prism-0.17.0.tar.gz",
+      "sha256": "e39ef3c8db4e85cdad82465e36cda71c98d59b9abf4f6719351a909ca8854c22"
+    }
+  ],
+  "superseded_moved": [],
+  "first_attempt": {
+    "result": "offline build environment could not locate setuptools",
+    "preserved_before_retry": [
+      {
+        "path": "dist/superseded/20261130T141048714313Z-agentic_prism-0.17.0-py3-none-any.whl",
+        "sha256": "4566bba63fa68e587c682890fdf846e2dd7bc6d671f9c21d5e4fc00b0c70dede"
+      },
+      {
+        "path": "dist/superseded/20261130T141048714313Z-agentic_prism-0.17.0.tar.gz",
+        "sha256": "542ab9caa5e1364a01ecad7db65f95979e5393e626fea30b015856c0b18fa451"
+      }
+    ]
+  },
+  "successful_retry": "offline build using a locally cached setuptools wheel"
+}
